@@ -1,0 +1,5 @@
+# Values that look like secrets and are not. One SHA-256 of the exact value per line (`betterleaks fingerprint`, or the
+# log of the failed scan), with the reason above it. Never add a real secret: replace it at its source instead.
+
+# test/config.test.ts: the password in a URL that the settings check must refuse without printing it
+531854cef641648c7817441c3a04ae025e91d882aa1ac318057cba7e979b2140
