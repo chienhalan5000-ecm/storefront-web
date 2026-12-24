@@ -1,6 +1,6 @@
-'use client'; // Next.js requires it here. Nothing else in the skeleton is a client component.
+'use client'; // Next.js requires it here.
 
-import { texts } from '../texts.ts';
+import { texts } from '../../texts.ts';
 
 /** For defects. A bff that does not answer is expected, and the page itself handles it. */
 export default function ErrorPage({ retry }: { retry: () => void }) {

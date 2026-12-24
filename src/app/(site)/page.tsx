@@ -1,6 +1,6 @@
-import { BffError, checkHealth } from '../bff.ts';
-import { formatDateTime } from '../format.ts';
-import { texts } from '../texts.ts';
+import { BffError, checkHealth } from '../../bff.ts';
+import { formatDateTime } from '../../format.ts';
+import { texts } from '../../texts.ts';
 
 async function isShopOpen(): Promise<boolean> {
   try {
