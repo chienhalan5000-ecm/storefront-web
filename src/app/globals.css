@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+/* The design tokens. The first line of each group removes the values Tailwind brings, so only these can be used:
+   `bg-brand` works, `bg-red-500` does not exist. Contrast of text on its background is at least 4.5:1. */
+@theme static {
+  --color-*: initial;
+  --color-page: #ffffff;
+  --color-soft: #f7f2f5;
+  --color-line: #e3d8df;
+  --color-ink: #2b1a25;
+  --color-muted: #67525f;
+  --color-brand: #a8145a; /* lotus pink */
+  --color-brand-dark: #7d0d42;
+  --color-on-brand: #ffffff;
+  --color-good: #17693f;
+  --color-good-soft: #e5f4eb;
+  --color-warn: #7a4a00;
+  --color-warn-soft: #fff1d6;
+
+  /* Fonts of the device: nothing to download. Each of these has every Vietnamese letter in regular and bold. Not
+     `system-ui`: on Linux it can be a font without them, and then single letters come from another font. */
+  --font-*: initial;
+  --font-sans: -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Liberation Sans', Arial, sans-serif;
+
+  /* Vietnamese stacks marks above and below its letters, so lines need more room than in English. */
+  --text-*: initial;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.6;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.4;
+  --text-display: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+  --text-display--line-height: 1.22;
+
+  --spacing: 0.25rem; /* p-4 is 1rem */
+  --radius-*: initial;
+  --radius-box: 0.5rem;
+  --container-*: initial;
+  --container-page: 72rem;
+  --container-text: 38rem;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-body text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}
+
+/* As wide as the page allows, with room at the sides and for the notch of a phone. */
+@utility page-width {
+  @apply mx-auto w-full max-w-page;
+  padding-inline: max(--spacing(5), env(safe-area-inset-left));
+}
+
+@utility button {
+  @apply inline-flex min-h-11 items-center rounded-box bg-brand px-5 font-semibold text-on-brand hover:bg-brand-dark;
+  touch-action: manipulation;
+}
+
+/* The awning of a market stall, under the header. */
+@utility awning {
+  height: 1.25rem;
+  background-image:
+    radial-gradient(circle at 1.25rem 0, var(--color-brand) 1.2rem, transparent 1.25rem),
+    radial-gradient(circle at 3.75rem 0, var(--color-line) 1.2rem, transparent 1.25rem);
+  background-size: 5rem 1.25rem;
+}

@@ -1,0 +1,42 @@
+{
+  "name": "storefront-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.15.1"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0 --port 8080",
+    "build": "next build && cp -r .next/static .next/standalone/.next/static && cp src/json-console.ts .next/standalone/",
+    "format": "prettier --write .",
+    "test": "node --test --test-timeout=60000 --test-force-exit 'test/*.test.ts'",
+    "test:browser": "node --test --test-timeout=60000 --test-force-exit test/browser/*.test.ts",
+    "check": "prettier --check . && next typegen && oxlint --type-aware --deny-warnings && tsc && npm run build && npm test"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/context-async-hooks": "3.2.0",
+    "@opentelemetry/core": "3.2.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
+    "@opentelemetry/resources": "3.2.0",
+    "@opentelemetry/sdk-trace": "3.2.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2"
+  }
+}

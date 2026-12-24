@@ -1,0 +1,23 @@
+# The checks and what fails a build: infra/ci/RESULTS.md. Exceptions of this repo: .github/scan/.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '52 3 * * 1' # Mondays: new vulnerabilities appear without a commit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    uses: chienhalan5000-ecm/infra/.github/workflows/security-scan.yml@main
+    with:
+      images: .

@@ -1,0 +1,44 @@
+# npm and a browser for the tests. Nothing here is used by the platform. Commands are in README.md.
+name: ecm-dev
+
+services:
+  storefront-web-test-npm: &test
+    image: node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
+    user: '10001:10001'
+    init: true
+    entrypoint: [npm]
+    working_dir: /src
+    environment:
+      HOME: /tmp
+      NEXT_TELEMETRY_DISABLED: 1
+      npm_config_update_notifier: 'false'
+    volumes: ['..:/src']
+    networks: [storefront-web-test]
+    mem_limit: 3g
+
+  # The version must be the one of playwright-core in package.json.
+  storefront-web-test-browser:
+    <<: *test
+    image: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+    ipc: host # Chromium runs out of shared memory with the 64 MB of Docker
+
+  # The site with hot reload, next to the running one: http://100.73.139.102:3001
+  storefront-web-test-dev:
+    <<: *test
+    command: [run, dev]
+    environment:
+      HOME: /tmp
+      NEXT_TELEMETRY_DISABLED: 1
+      APP_ENV: dev
+      BFF_URL: http://bff:8080
+      OTEL_SERVICE_NAME: storefront-web
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    networks: [ecm]
+    ports: ['100.73.139.102:3001:8080']
+
+networks:
+  ecm:
+    name: ecm-dev
+    external: true
+  storefront-web-test:
+    name: ecm-dev-storefront-web-test
