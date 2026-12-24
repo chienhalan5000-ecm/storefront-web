@@ -4,7 +4,7 @@ name: ui-ecm35
 services:
   web:
     build: ../..
-    image: ui-ecm35/storefront-web:latest
+    image: ecm-dev/ui-ecm35-storefront-web
     container_name: ui-ecm35-web
     environment:
       APP_ENV: dev
