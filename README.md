@@ -2,8 +2,8 @@
 
 The web site of the shop, for buyers. Next.js 16 (App Router, server components), React 19, Tailwind CSS 4, on Node.js 26.
 It has no database and calls one service, the `bff`. Today it is a skeleton: a home page that shows whether the bff
-answers. The search and product pages come with ECM-20. Why each tool was chosen and what was measured is in
-[RESULTS.md](RESULTS.md).
+answers, and under `/thiet-ke` a [design preview](docs/ui-preview/RESULTS.md) of the search and product pages with invented
+data. The real pages come with ECM-10. Why each tool was chosen and what was measured is in [RESULTS.md](RESULTS.md).
 
 ## Run and test
 
@@ -26,10 +26,12 @@ It is on http://100.73.139.102:3000, through Tailscale only. Traces are in Jaege
 ## Layout
 
     src/
-      app/                     one folder per page; layout.tsx has header and footer, globals.css the design tokens
+      app/                     one folder per page; site-shell.tsx has header and footer, globals.css the design tokens
+      app/thiet-ke/            design preview with invented data and its own shell, 404 in production
+      components/ui/           copied from shadcn/ui and cut down to what is used
       bff.ts                   the only file that calls the bff: timeout, BffError, traceparent
       texts.ts                 every text a buyer reads
-      format.ts                money and time, with Intl
+      format.ts                money, time and counts, with Intl
       proxy.ts                 runs before every page: Content-Security-Policy, and `noindex` outside production
       config.ts                every environment variable, checked at start
       json-console.ts          makes `console` write JSON lines; loaded by Node.js before Next.js
