@@ -45,7 +45,7 @@ export function LoginForm({ next }: { next: string }) {
       />
       <div>
         <PasswordField ref={password} autoComplete="current-password" error={errors.password} onChange={typing} />
-        <SoonButton className="-mb-3 ml-auto flex min-h-11 items-center text-small font-semibold text-brand">
+        <SoonButton className="-mb-3 ml-auto flex min-h-11 items-center text-small font-semibold text-brand hover:underline">
           {text.forgotten}
         </SoonButton>
       </div>

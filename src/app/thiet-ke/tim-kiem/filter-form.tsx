@@ -21,14 +21,14 @@ export function FilterForm({ query }: { query: Query }) {
     <form action={SEARCH_PATH} className="@container flex min-h-0 grow flex-col">
       {query.q && <input type="hidden" name="q" value={query.q} />}
       {query.sort !== 'relevance' && <input type="hidden" name="sort" value={query.sort} />}
-      <div className="flex min-h-0 grow flex-col gap-5 overflow-y-auto p-3">
+      <div className="flex min-h-0 grow flex-col gap-5 overflow-y-auto p-3 lg:gap-4 lg:[scrollbar-width:thin]">
         <fieldset>
-          <legend className="mb-2 font-semibold">{text.category}</legend>
-          <div className="grid gap-2 @min-[20rem]:grid-cols-2">
+          <legend className="mb-2 font-semibold lg:mb-1">{text.category}</legend>
+          <div className="grid gap-2 @min-[20rem]:grid-cols-2 lg:gap-0">
             {categories.map(({ id, name }) => (
               <label
                 key={id}
-                className="flex min-h-11 items-center gap-2 rounded-box border border-line px-2 text-small leading-tight has-checked:border-brand has-checked:bg-brand-soft has-checked:font-semibold"
+                className="flex min-h-11 items-center gap-2 rounded-box border border-line px-2 text-small leading-tight has-checked:border-brand has-checked:bg-brand-soft has-checked:font-semibold lg:cursor-pointer lg:border-transparent lg:hover:bg-soft"
               >
                 <input
                   type="checkbox"

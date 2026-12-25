@@ -57,7 +57,7 @@ export function CartButton() {
     <a
       href="/thiet-ke/gio-hang"
       aria-label={purchaseTexts.cart(cartCount)}
-      className="relative grid size-11 shrink-0 place-items-center outline-on-brand"
+      className="relative grid size-11 shrink-0 place-items-center rounded-box outline-on-brand lg:hover:bg-brand-dark"
     >
       <ShoppingCart />
       <span className="absolute top-0.5 right-0 min-w-5 rounded-full bg-page px-1 text-center text-tiny font-bold text-brand ring-2 ring-brand">
@@ -75,7 +75,7 @@ export function SoonButton(props: ComponentProps<'button'>) {
 
 export function ChatButton() {
   return (
-    <SoonButton className="flex min-h-11 w-14 shrink-0 flex-col items-center justify-center text-tiny text-muted">
+    <SoonButton className="flex min-h-11 w-14 shrink-0 flex-col items-center justify-center rounded-box text-tiny text-muted hover:bg-soft">
       <MessageCircle className="size-5" />
       {purchaseTexts.chat}
     </SoonButton>
