@@ -159,12 +159,23 @@ const kinds = {
     <g fill="#6b4327"><ellipse cx="184" cy="208" rx="17" ry="26" transform="rotate(-24 184 208)"/><ellipse cx="219" cy="218" rx="17" ry="26" transform="rotate(20 219 218)"/></g>
     <path fill="none" stroke="#f6ecdc" stroke-width="4" stroke-linecap="round" d="M176 188Q192 206 190 228M226 196Q210 216 214 240"/>
     <path fill="none" stroke="#f6ecdc" stroke-width="6" stroke-linecap="round" d="M160 300H240"/>`,
+  'binh-gom': (c, d, e, l) => `
+    <path fill="${c}" d="M168 58H232Q240 58 237 68Q226 96 234 116Q304 148 304 222Q304 292 248 335H152Q96 292 96 222Q96 148 166 116Q174 96 163 68Q160 58 168 58Z"/>
+    <path fill="${d}" d="M232 58Q240 58 237 68Q226 96 234 116Q304 148 304 222Q304 292 248 335H212Q270 292 270 222Q270 150 206 116Q200 96 210 68L212 58Z"/>
+    <ellipse cx="200" cy="61" rx="36" ry="7" fill="${e}"/>
+    <path fill="none" stroke="#f6f3ef" stroke-width="5" d="M166 120Q200 132 234 120M103 184Q200 214 297 184M108 270Q200 300 292 270"/>
+    <path fill="#f6f3ef" d="M200 208Q222 232 200 264Q178 232 200 208ZM170 216Q194 230 194 264Q164 252 170 216ZM230 216Q206 230 206 264Q236 252 230 216ZM142 232Q172 236 184 264Q150 266 142 232ZM258 232Q228 236 216 264Q250 266 258 232Z"/>
+    <path fill="none" stroke="${l}" stroke-width="9" stroke-linecap="round" opacity=".7" d="M126 176Q112 204 118 246"/>`,
 } satisfies Record<string, Draw>;
 
 export type Kind = keyof typeof kinds;
 
 // Products without a choice of colour.
-const OWN_COLOUR: Partial<Record<Kind, string>> = { 'ca-phe': '#a9744f', kem: '#f7efe3' };
+const OWN_COLOUR: Partial<Record<Kind, string>> = {
+  'ca-phe': '#a9744f',
+  kem: '#f7efe3',
+  'binh-gom': '#4f78b0',
+};
 const BACKGROUNDS = ['#f8e6ec', '#e4edf8', '#e8f3ea', '#fbf0da', '#eee8f7', '#e2f1f1', '#f3ebe4'];
 
 /** The picture for an address, or `undefined` when there is none. `slugs` holds one or more colours, joined by `-va-`. */

@@ -112,7 +112,7 @@ for (const [name, options] of Object.entries({ phone, desktop })) {
     await checkPage(page, width);
     await page.goto(`${storefront.url}/thiet-ke/san-pham/${product.id}`);
     await checkPage(page, width);
-    await page.getByRole('button', { name: 'Giỏ hàng, 2 sản phẩm' }).waitFor();
+    await page.getByRole('link', { name: 'Giỏ hàng, 6 sản phẩm' }).waitFor();
 
     const opener = page.getByRole('button', { name: 'Thêm vào giỏ' });
     await opener.click();
@@ -136,7 +136,7 @@ for (const [name, options] of Object.entries({ phone, desktop })) {
 
     await sheet.waitFor({ state: 'detached' });
     await page.getByText('Đã thêm 2 sản phẩm vào giỏ hàng').waitFor();
-    await page.getByRole('button', { name: 'Giỏ hàng, 4 sản phẩm' }).waitFor();
+    await page.getByRole('link', { name: 'Giỏ hàng, 8 sản phẩm' }).waitFor();
     await page.getByRole('button', { name: `Đã chọn ${colours[0]}, ${sizes[1]}` }).waitFor();
     await checkPage(page, width);
 

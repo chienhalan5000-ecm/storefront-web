@@ -5,6 +5,7 @@ import { buttonVariants } from '../../../../components/ui/button.tsx';
 import { formatMoneyRange } from '../../../../format.ts';
 import { designTexts } from '../../../../texts.ts';
 import { type Product, products } from '../../catalogue.ts';
+import { goodsOf } from '../../gio-hang/cart.ts';
 import { Header } from '../../header.tsx';
 import { Picture } from '../../picture.tsx';
 import { SoonButton } from '../../preview-provider.tsx';
@@ -159,13 +160,7 @@ export default async function ProductPage(props: Props) {
               <h1 className="text-body font-semibold text-wrap lg:order-first lg:text-title">{product.name}</h1>
               <RatingAndSold product={product} />
             </div>
-            <Purchase
-              picture={product.pictures[0]!}
-              groups={product.groups}
-              variants={product.variants}
-              colourPictures={product.colourPictures}
-              priceText={priceText}
-            />
+            <Purchase goods={goodsOf(product)} priceText={priceText} />
             <ShopCard shop={product.shop} />
           </div>
         </div>

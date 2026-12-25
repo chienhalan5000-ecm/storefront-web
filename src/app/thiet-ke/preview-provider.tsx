@@ -1,11 +1,15 @@
 'use client';
-// What the preview has instead of a cart, a chat and a shop page: a counter that lives as long as the page, and a message.
+// What all pages of the preview share: the cart, which lives in this tab of the browser, and a short message.
 import MessageCircle from 'lucide-react/icons/message-circle';
 import ShoppingCart from 'lucide-react/icons/shopping-cart';
 import { type ComponentProps, createContext, type ReactNode, use, useEffect, useMemo, useState } from 'react';
 import { purchaseTexts } from '../../texts.ts';
+import { type Cart, countOf } from './gio-hang/cart.ts';
+import { store, useStored } from './stored.ts';
 
-type Preview = { cartCount: number; addToCart: (count: number) => void; say: (text: string) => void };
+type Preview = { cart: Cart; setCart: (cart: Cart) => void; refillCart: () => void; say: (text: string) => void };
+const CART = 'ecm-preview-cart';
+const setCart = (cart: Cart) => store(CART, cart);
 const PreviewContext = createContext<Preview | null>(null);
 
 export function usePreview(): Preview {
@@ -14,8 +18,9 @@ export function usePreview(): Preview {
   return preview;
 }
 
-export function PreviewProvider({ children }: { children: ReactNode }) {
-  const [cartCount, setCartCount] = useState(2);
+/** `startCart` is what the server renders, and what the cart holds until the buyer changes it. */
+export function PreviewProvider({ startCart, children }: { startCart: Cart; children: ReactNode }) {
+  const cart = (useStored(CART) as Cart | undefined) ?? startCart;
   const [message, setMessage] = useState<{ text: string } | null>(null);
   useEffect(() => {
     if (!message) return undefined;
@@ -24,11 +29,12 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
   }, [message]);
   const preview = useMemo(
     () => ({
-      cartCount,
-      addToCart: (count: number) => setCartCount((before) => before + count),
+      cart,
+      setCart,
+      refillCart: () => setCart(startCart),
       say: (text: string) => setMessage({ text }),
     }),
-    [cartCount],
+    [cart, startCart],
   );
 
   return (
@@ -46,19 +52,18 @@ export function PreviewProvider({ children }: { children: ReactNode }) {
 }
 
 export function CartButton() {
-  const { cartCount, say } = usePreview();
+  const cartCount = countOf(usePreview().cart);
   return (
-    <button
-      type="button"
+    <a
+      href="/thiet-ke/gio-hang"
       aria-label={purchaseTexts.cart(cartCount)}
-      onClick={() => say(purchaseTexts.soon)}
       className="relative grid size-11 shrink-0 place-items-center outline-on-brand"
     >
       <ShoppingCart />
       <span className="absolute top-0.5 right-0 min-w-5 rounded-full bg-page px-1 text-center text-tiny font-bold text-brand ring-2 ring-brand">
         {cartCount > 99 ? '99+' : cartCount}
       </span>
-    </button>
+    </a>
   );
 }
 
