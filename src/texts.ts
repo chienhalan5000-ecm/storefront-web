@@ -1,6 +1,89 @@
 // Every text a buyer reads, in one place. A second language is a second object of the same type; README.md has the steps.
 export const LOCALE = 'vi';
 
+// Orders in the design preview (ECM-42, ECM-43).
+const cancelledBy: Record<string, string> = {
+  'not-handed-over': 'Đơn tự huỷ vì shop không gửi hàng',
+  'not-received': 'Giao không thành, hàng quay về shop',
+};
+export const orderTexts = {
+  title: 'Đơn mua',
+  tabsLabel: 'Trạng thái đơn',
+  tabs: {
+    all: 'Tất cả',
+    waiting: 'Chờ lấy hàng',
+    shipping: 'Đang giao',
+    delivered: 'Đã giao',
+    cancelled: 'Đã huỷ',
+  },
+  status: { waiting: 'Chờ lấy hàng', shipping: 'Đang giao', delivered: 'Đã giao', cancelled: 'Đã huỷ' },
+  backToSearch: 'Quay lại tìm kiếm',
+  quantity: (count: number) => `x${count}`,
+  count: (count: number) => `${count} sản phẩm`,
+  kinds: (count: number) => `${count} loại`,
+  totalLabel: { waiting: 'Trả khi nhận', shipping: 'Trả khi nhận', delivered: 'Đã trả', cancelled: 'Tổng tiền' },
+  handoverBy: (day: string) => `Shop gửi hàng muộn nhất ${day}`,
+  shopLate: 'Shop đang gửi hàng chậm',
+  deliveredOn: (day: string) => `Đã nhận ngày ${day}`,
+  cancelledShort: (reason: string) => cancelledBy[reason] ?? 'Bạn đã huỷ đơn',
+  cancel: 'Huỷ đơn',
+  buyAgain: 'Mua lại',
+  open: 'Xem đơn',
+  emptyHeading: {
+    all: 'Chưa có đơn nào',
+    waiting: 'Chưa có đơn chờ lấy hàng',
+    shipping: 'Chưa có đơn đang giao',
+    delivered: 'Chưa có đơn đã giao',
+    cancelled: 'Chưa có đơn đã huỷ',
+  },
+  emptyText: 'Khi bạn đặt hàng, đơn sẽ nằm ở đây để bạn theo dõi.',
+  goShopping: 'Đi mua sắm',
+  detailTitle: 'Chi tiết đơn',
+  orderTitle: (id: string) => `Đơn ${id}`,
+  backToList: 'Quay lại đơn mua',
+  steps: {
+    placed: 'Đã đặt hàng',
+    pickedUp: 'Hãng vận chuyển đã lấy hàng',
+    outForDelivery: 'Đang giao đến bạn',
+    failedOnce: 'Chưa giao được, hãng sẽ giao lại',
+    delivered: 'Đã nhận hàng và trả tiền',
+  },
+  nextSteps: {
+    pickedUp: 'Hãng vận chuyển lấy hàng',
+    outForDelivery: 'Giao đến bạn',
+    delivered: 'Nhận hàng và trả tiền',
+  },
+  notYet: 'chưa tới bước này',
+  cancelledBy: (reason: string) => cancelledBy[reason] ?? 'Bạn đã huỷ đơn',
+  waitingAdvice: (by: string, after: string) =>
+    `Shop gửi hàng muộn nhất ${by}. Nếu đến hết ${after} vẫn chưa gửi, đơn tự huỷ.`,
+  lateAdvice: (after: string) => `Shop đang gửi hàng chậm. Nếu đến hết ${after} vẫn chưa gửi, đơn tự huỷ.`,
+  shippingAdvice: (amount: string) => `Bạn chuẩn bị ${amount} tiền mặt để trả khi nhận hàng.`,
+  returnAdvice: (day: string) => `Hàng có lỗi hoặc không đúng, bạn được yêu cầu trả hàng đến hết ${day}.`,
+  returnOver: 'Đã hết hạn yêu cầu trả hàng.',
+  cancelledAdvice: (reason: string) => `Lý do: ${reason}. Đơn trả tiền khi nhận hàng nên bạn không mất khoản nào.`,
+  cancelledWithout: (reason: string) =>
+    `${reason === 'not-received' ? 'Hãng đã giao 3 lần nhưng không gặp được người nhận.' : 'Shop không gửi hàng trong 4 ngày làm việc.'} Bạn không phải trả khoản nào.`,
+  address: 'Địa chỉ nhận hàng',
+  chat: 'Chat với shop',
+  payment: 'Chi tiết thanh toán',
+  goods: (count: number) => `Tiền hàng (${count} sản phẩm)`,
+  shipping: 'Phí vận chuyển',
+  voucher: 'Voucher sàn',
+  info: 'Thông tin đơn',
+  number: 'Mã đơn',
+  copy: 'Chép',
+  copyLabel: 'Chép mã đơn',
+  copied: 'Đã chép mã đơn',
+  placedAt: 'Đặt lúc',
+  method: 'Cách trả tiền',
+  cod: 'Tiền mặt khi nhận hàng',
+  others: 'Kiện khác cùng lần đặt',
+  othersText: 'Mỗi shop giao riêng và thu tiền riêng.',
+  return: 'Trả hàng',
+  review: 'Đánh giá',
+};
+
 // Account pages of the design preview (ECM-38). `authTexts` is what the two forms need in the browser.
 export const accountTexts = {
   backToShop: 'Quay lại trang đang xem',
