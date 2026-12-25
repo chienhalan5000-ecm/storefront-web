@@ -1,6 +1,58 @@
 // Every text a buyer reads, in one place. A second language is a second object of the same type; README.md has the steps.
 export const LOCALE = 'vi';
 
+// Account pages of the design preview (ECM-38). `authTexts` is what the two forms need in the browser.
+export const accountTexts = {
+  backToShop: 'Quay lại trang đang xem',
+  backToLogin: 'Quay lại đăng nhập',
+  loginHeading: 'Chào bạn',
+  loginLead: 'Đăng nhập để đặt hàng và theo dõi đơn.',
+  noAccount: 'Bạn chưa có tài khoản?',
+  haveAccount: 'Bạn đã có tài khoản?',
+};
+export const authTexts = {
+  logIn: 'Đăng nhập',
+  register: 'Đăng ký',
+  phone: 'Số điện thoại',
+  phonePlaceholder: 'Ví dụ 0900 000 123',
+  phoneHint: 'Chúng tôi gửi mã xác minh tới số này.',
+  phoneMissing: 'Bạn chưa nhập số điện thoại.',
+  phoneWrong: 'Số di động có 10 số, bắt đầu bằng 03, 05, 07, 08 hoặc 09.',
+  password: 'Mật khẩu',
+  passwordMissing: 'Bạn chưa nhập mật khẩu.',
+  passwordHint: (length: number) => `Ít nhất ${length} ký tự. Một câu ngắn dễ nhớ là đủ.`,
+  passwordShort: (length: number) => `Mật khẩu cần ít nhất ${length} ký tự.`,
+  showPassword: 'Hiện mật khẩu',
+  hidePassword: 'Ẩn mật khẩu',
+  forgotten: 'Quên mật khẩu?',
+  refused: 'Số điện thoại hoặc mật khẩu không đúng.',
+  steps: ['Tạo tài khoản mới', 'Nhập mã xác minh', 'Đặt mật khẩu'],
+  step: (step: number, count: number) => `Bước ${step}/${count}`,
+  sendCode: 'Gửi mã',
+  codeSent: 'Mã đã gửi tới',
+  code: 'Mã xác minh',
+  codeShort: 'Mã có 6 số.',
+  codeWrong: 'Mã không đúng. Bạn xem lại tin nhắn mới nhất.',
+  sendAgain: 'Gửi lại mã',
+  sendAgainIn: (time: string) => `Gửi lại mã sau ${time}`,
+  sentAgain: 'Đã gửi lại mã',
+  otherPhone: 'Đổi số',
+  goOn: 'Tiếp tục',
+  agree: 'Tôi đồng ý với điều khoản dịch vụ và chính sách dữ liệu cá nhân.',
+  agreeMissing: 'Bạn cần đồng ý để tạo tài khoản.',
+  terms: 'Đọc điều khoản',
+  privacy: 'Đọc chính sách',
+  create: 'Tạo tài khoản',
+  createdHeading: 'Đã tạo tài khoản',
+  createdText: 'Bạn có thể đặt hàng ngay bây giờ.',
+  keepShopping: 'Tiếp tục mua sắm',
+  noScript: 'Trang này cần JavaScript. Bạn hãy bật JavaScript rồi tải lại trang.',
+  loginNote:
+    'Bản mẫu: số 0900 000 123 với mật khẩu từ 8 ký tự thì vào được, còn lại báo lỗi. Đừng dùng mật khẩu thật. Những gì bạn gõ không rời trình duyệt.',
+  phoneNote: 'Bản mẫu: gõ số di động nào cũng được. Không có tin nhắn nào được gửi.',
+  codeNote: (code: string) => `Bản mẫu: mã là ${code}.`,
+};
+
 export const texts = {
   siteName: 'ECM',
   title: 'ECM – Mua sắm từ nhiều shop',

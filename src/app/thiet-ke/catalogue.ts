@@ -353,7 +353,7 @@ const COMMON_TEXT = [
 ];
 
 /** mulberry32: a short generator of numbers from 0 to 1 that starts from a seed. */
-function seeded(seed: number): () => number {
+export function seeded(seed: number): () => number {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
