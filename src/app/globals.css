@@ -16,6 +16,10 @@
   --color-good-soft: #e5f4eb;
   --color-warn: #7a4a00;
   --color-warn-soft: #fff1d6;
+  --color-brand-soft: #fbeaf2; /* behind what is chosen */
+  --color-field: #8c7784; /* border of a field; 3:1 on white, `line` is too pale for that */
+  --color-bad: #b3261e; /* only for errors */
+  --color-star: #c97a00;
 
   /* Fonts of the device: nothing to download. Each of these has every Vietnamese letter in regular and bold. Not
      `system-ui`: on Linux it can be a font without them, and then single letters come from another font. */
@@ -24,6 +28,8 @@
 
   /* Vietnamese stacks marks above and below its letters, so lines need more room than in English. */
   --text-*: initial;
+  --text-tiny: 0.75rem; /* badges and counters only */
+  --text-tiny--line-height: 1.4;
   --text-small: 0.875rem;
   --text-small--line-height: 1.6;
   --text-body: 1rem;
@@ -41,6 +47,24 @@
   --container-*: initial;
   --container-page: 72rem;
   --container-text: 38rem;
+}
+
+/* The names that components of shadcn/ui use, on the tokens above; the same list as in the repo `seller`. `muted` is left
+   out: there it is a background and here a text colour, so a copied `bg-muted` becomes `bg-soft`. */
+@theme inline {
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+  --color-popover: var(--color-page);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: var(--color-on-brand);
+  --color-accent: var(--color-soft);
+  --color-accent-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-muted);
+  --color-destructive: var(--color-bad);
+  --color-border: var(--color-line);
+  --color-input: var(--color-field);
+  --color-ring: var(--color-brand);
 }
 
 @layer base {
@@ -62,6 +86,15 @@
 @utility page-width {
   @apply mx-auto w-full max-w-page;
   padding-inline: max(--spacing(5), env(safe-area-inset-left));
+}
+
+/* The same for the dense pages of the shop: 8 pixels at the sides of a phone. */
+@utility shop-width {
+  @apply mx-auto w-full max-w-page;
+  padding-inline: max(--spacing(2), env(safe-area-inset-left));
+  @variant lg {
+    padding-inline: --spacing(5);
+  }
 }
 
 @utility button {
