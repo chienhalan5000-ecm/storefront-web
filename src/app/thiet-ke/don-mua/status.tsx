@@ -13,10 +13,10 @@ export const looks = {
   cancelled: { Icon: CircleX, text: 'text-muted', background: 'bg-page' },
 };
 
-export function StatusLabel({ status }: { status: Status }) {
+export function StatusLabel({ status, className = '' }: { status: Status; className?: string }) {
   const { Icon, text } = looks[status];
   return (
-    <span className={`flex shrink-0 items-center gap-1.5 text-small font-semibold ${text}`}>
+    <span className={`flex shrink-0 items-center gap-1.5 text-small font-semibold ${text} ${className}`}>
       <Icon className="size-4" />
       {orderTexts.status[status]}
     </span>

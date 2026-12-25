@@ -26,7 +26,7 @@ export function CopyButton({ value, text, label, done }: Props) {
       type="button"
       aria-label={label}
       onClick={() => void copy(value).then(() => say(done))}
-      className="flex min-h-11 items-center gap-1.5 text-small font-semibold text-brand"
+      className="flex min-h-11 items-center gap-1.5 text-small font-semibold text-brand hover:underline"
     >
       <Copy className="size-4" />
       {text}
