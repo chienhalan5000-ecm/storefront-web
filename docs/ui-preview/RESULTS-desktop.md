@@ -1,8 +1,8 @@
 # Design preview: the desktop layout of the buyer pages (ECM-49)
 
 The nine buyer pages have a layout of their own from 1024 px on. Below that nothing changed. Invented data as before, nothing calls the bff.
-Measured 2026-12-25 on the PC, in containers. Spec: `infra/notes/UI-BRIEF.md`, part 3. Preview: http://100.73.139.102:3012, port 3010 keeps the
-approved phone version.
+Measured 2026-12-25 on the PC, in containers. Spec: `infra/notes/UI-BRIEF.md`, part 3. Preview: http://100.73.139.102:3010; port 3012 below was used while it was
+built.
 
 ## What changed per page
 
