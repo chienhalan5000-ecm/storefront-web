@@ -3,3 +3,8 @@
 
 # test/config.test.ts: the password in a URL that the settings check must refuse without printing it
 531854cef641648c7817441c3a04ae025e91d882aa1ac318057cba7e979b2140
+
+# src/texts.ts: labels of the log-in form that a buyer reads, "Mật khẩu", "Hiện mật khẩu" and "Ẩn mật khẩu"
+3803f86ee0e4542c2228934aecd5d8d16dec617c19c49e0666ab16434037611b
+acfb0b778cef7caea86bd48b429b01c4c773065475c1c0ed0168b6048a088054
+edd2eb31fe946e31ebeb911472e35257042ada2841ce74edae6b5fc55157f45c
