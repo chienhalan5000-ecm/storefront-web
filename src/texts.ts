@@ -217,3 +217,18 @@ export const checkoutTexts = {
   emptyHeading: 'Chưa có món nào để đặt',
   emptyText: 'Bạn chọn món cần mua trong giỏ hàng trước.',
 };
+
+export const placedTexts = {
+  title: 'Đặt hàng thành công',
+  number: 'Mã đơn',
+  toPay: 'Trả khi nhận hàng',
+  parcels: (count: number) => (count > 1 ? `Đơn được giao thành ${count} kiện` : 'Đơn được giao trong 1 kiện'),
+  separate: 'Mỗi shop giao một kiện và thu tiền riêng cho kiện đó. Các kiện có thể đến vào ngày khác nhau.',
+  single: 'Shop giao một kiện và thu tiền khi giao.',
+  count: (count: number) => `${count} sản phẩm`,
+  parcelTotal: 'Trả khi nhận kiện này',
+  next: 'Shop giao hàng cho đơn vị vận chuyển trong 2 ngày làm việc. Trước lúc đó bạn huỷ được từng kiện, không mất phí.',
+  orders: 'Xem đơn mua',
+  more: 'Tiếp tục mua sắm',
+  back: 'Về trang tìm kiếm',
+};
