@@ -1,6 +1,7 @@
 // Invented products for the design preview: a generator with a fixed seed, so every start shows the same shop.
 // Nothing here is real. ECM-10 replaces this file with answers of the bff.
 import { colours, type Kind } from './drawings.ts';
+import { exampleProducts } from './example.ts';
 
 export type Group = { name: string; values: string[] };
 export type Variant = { values: string[]; price: number; stock: number };
@@ -353,7 +354,7 @@ const COMMON_TEXT = [
 ];
 
 /** mulberry32: a short generator of numbers from 0 to 1 that starts from a seed. */
-function seeded(seed: number): () => number {
+export function seeded(seed: number): () => number {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -380,7 +381,7 @@ export function createProducts(): Product[] {
     })),
   );
 
-  return Array.from({ length: templates.length * ROUNDS }, (_, index) => {
+  const generated = Array.from({ length: templates.length * ROUNDS }, (_, index): Product => {
     const template = templates[index % templates.length]!;
     const round = Math.floor(index / templates.length);
     const [nouns, details, tails] = template.words;
@@ -445,6 +446,7 @@ export function createProducts(): Product[] {
       }),
     };
   });
+  return [...generated, ...exampleProducts(generated)];
 }
 
 export const products = createProducts();
