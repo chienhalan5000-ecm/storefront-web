@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { buttonVariants } from '../../../components/ui/button.tsx';
 import { accountTexts as text, authTexts } from '../../../texts.ts';
-import { AccountHeader } from '../account-header.tsx';
+import { TitleHeader } from '../title-header.tsx';
 import { previewOnly } from '../preview-only.ts';
 import { LoginForm } from './login-form.tsx';
 import { nextPath, REGISTER_PATH, withNext } from './next-path.ts';
@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: PageProps<'/thiet-ke/d
   const next = nextPath((await searchParams)['next']);
   return (
     <>
-      <AccountHeader back={{ href: next, label: text.backToShop }} title={authTexts.logIn} cart={false} />
+      <TitleHeader back={{ href: next, label: text.backToShop }} title={authTexts.logIn} />
       <main id="noi-dung" tabIndex={-1} className="mx-auto w-full max-w-112 grow outline-none sm:py-8">
         <div className="bg-page px-4 py-6 sm:rounded-box sm:border sm:border-line sm:px-6">
           <h2 className="text-title font-bold">{text.loginHeading}</h2>

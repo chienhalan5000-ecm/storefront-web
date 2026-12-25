@@ -9,9 +9,9 @@ import type { ReactNode } from 'react';
 import { buttonVariants } from '../../../../components/ui/button.tsx';
 import { formatDate, formatDateTime, formatMoney } from '../../../../format.ts';
 import { cancelTexts, orderTexts as text } from '../../../../texts.ts';
-import { AccountHeader } from '../../account-header.tsx';
+import { TitleHeader } from '../../title-header.tsx';
 import { products } from '../../catalogue.ts';
-import { SoonButton } from '../../preview-provider.tsx';
+import { CartButton, SoonButton } from '../../preview-provider.tsx';
 import { previewOnly } from '../../preview-only.ts';
 import { GoodsLine } from '../goods-line.tsx';
 import { loadParcels } from '../load.ts';
@@ -249,7 +249,11 @@ export default async function OrderPage(props: Props) {
   const startOpen = (await props.searchParams)['cancel'] === '1';
   return (
     <>
-      <AccountHeader back={{ href: await backToList(), label: text.backToList }} title={text.detailTitle} />
+      <TitleHeader
+        back={{ href: await backToList(), label: text.backToList }}
+        title={text.detailTitle}
+        action={<CartButton />}
+      />
       <main
         id="noi-dung"
         tabIndex={-1}

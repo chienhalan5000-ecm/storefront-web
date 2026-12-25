@@ -4,8 +4,9 @@ import Store from 'lucide-react/icons/store';
 import { buttonVariants } from '../../../components/ui/button.tsx';
 import { formatDate, formatMoney } from '../../../format.ts';
 import { orderTexts as text } from '../../../texts.ts';
-import { AccountHeader } from '../account-header.tsx';
+import { TitleHeader } from '../title-header.tsx';
 import { previewOnly } from '../preview-only.ts';
+import { CartButton } from '../preview-provider.tsx';
 import { SEARCH_PATH } from '../search.ts';
 import { GoodsLine } from './goods-line.tsx';
 import { loadParcels } from './load.ts';
@@ -116,7 +117,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/thiet-ke/
 
   return (
     <>
-      <AccountHeader back={{ href: SEARCH_PATH, label: text.backToSearch }} title={text.title}>
+      <TitleHeader back={{ href: SEARCH_PATH, label: text.backToSearch }} title={text.title} action={<CartButton />}>
         <div className="border-b border-line bg-page">
           <TabRow label={text.tabsLabel}>
             {TABS.map((each) => (
@@ -131,7 +132,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/thiet-ke/
             ))}
           </TabRow>
         </div>
-      </AccountHeader>
+      </TitleHeader>
       <main id="noi-dung" tabIndex={-1} className="shop-width grow py-2 outline-none lg:py-4">
         {shown.length === 0 ? (
           <Empty tab={tab} />

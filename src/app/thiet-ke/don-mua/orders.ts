@@ -2,6 +2,7 @@
 // its own delivery, amount and state (business document, 4.5 to 4.9). ECM-10 replaces the data with answers of the bff.
 // Only for the server: the catalogue is large.
 import { products, seeded } from '../catalogue.ts';
+import { split } from '../dat-hang/order.ts';
 import { cancellationOf } from './cancellation.ts';
 
 export type Status = 'waiting' | 'shipping' | 'delivered' | 'cancelled';
@@ -47,13 +48,6 @@ export const address: Address = {
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const sum = (list: number[]) => list.reduce((all, each) => all + each, 0);
-
-/** By the value of each line, in whole dong. What is left over goes to the first lines, one each. */
-export function split(amount: number, values: number[]): number[] {
-  const parts = values.map((value) => Math.floor((amount * value) / sum(values)));
-  const left = amount - sum(parts);
-  return parts.map((part, index) => part + (index < left ? 1 : 0));
-}
 
 export type Amounts = { goods: number; shipping: number; voucher: number; total: number };
 

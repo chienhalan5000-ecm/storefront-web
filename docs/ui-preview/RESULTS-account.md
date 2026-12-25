@@ -1,9 +1,13 @@
 # Design preview: log in, orders, order (ECM-38, ECM-42, ECM-43)
 
+**After the merge with ECM-39 to ECM-41 (2026-12-25):** these screens run on port 3010 from `compose.yaml` as in [RESULTS.md](RESULTS.md); the
+override and port 3013 below are history. Merged code: `check` 87 of 87, `test:browser` 26 of 26. `account-header.tsx` went into
+`title-header.tsx`, and `split()` exists once, in `dat-hang/order.ts`. "Mua lại" still opens the product and does not fill the cart.
+
 Three more buyer screens with invented data. Nothing calls the bff. Measured 2026-12-25 on the PC, in containers.
 Spec: `infra/notes/UI-BRIEF.md`, part 2. The first two screens are in [RESULTS.md](RESULTS.md).
 
-| Ticket | Screen         | Address on http://100.73.139.102:3013                                                     |
+| Ticket | Screen         | Address on http://100.73.139.102:3010                                                     |
 | ------ | -------------- | ----------------------------------------------------------------------------------------- |
 | ECM-38 | Log in         | `/thiet-ke/dang-nhap?next=/thiet-ke/san-pham/1001`; 0900 000 123 and 8 characters get in  |
 | ECM-38 | Register       | `/thiet-ke/dang-ky`; any mobile number, the code is 123456                                |

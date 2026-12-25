@@ -1,6 +1,7 @@
 // The invented orders and their rules: amounts, times, and what a buyer can do in which state. No server needed.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { split } from '../src/app/thiet-ke/dat-hang/order.ts';
 import { cookieText, REASONS } from '../src/app/thiet-ke/don-mua/cancellation.ts';
 import {
   actionsOf,
@@ -15,7 +16,6 @@ import {
   parcels,
   parseTab,
   returnUntil,
-  split,
   TABS,
   workingDaysAfter,
 } from '../src/app/thiet-ke/don-mua/orders.ts';

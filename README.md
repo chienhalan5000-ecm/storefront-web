@@ -2,7 +2,8 @@
 
 The web site of the shop, for buyers. Next.js 16 (App Router, server components), React 19, Tailwind CSS 4, on Node.js 26.
 It has no database and calls one service, the `bff`. Today it is a skeleton: a home page that shows whether the bff
-answers, and under `/thiet-ke` a [design preview](docs/ui-preview/RESULTS.md) of the search and product pages with invented
+answers, and under `/thiet-ke` a design preview ([search and product](docs/ui-preview/RESULTS.md), [cart to order placed](docs/ui-preview/RESULTS-buy.md),
+[log in and orders](docs/ui-preview/RESULTS-account.md)) with invented
 data. The real pages come with ECM-10. Why each tool was chosen and what was measured is in [RESULTS.md](RESULTS.md).
 
 ## Run and test

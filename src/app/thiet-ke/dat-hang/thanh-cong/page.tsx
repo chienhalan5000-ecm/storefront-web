@@ -13,9 +13,7 @@ export default function PlacedPage() {
   previewOnly();
   return (
     <>
-      <TitleHeader back={{ href: SEARCH_PATH, label: text.back }} title={text.title}>
-        <CartButton />
-      </TitleHeader>
+      <TitleHeader back={{ href: SEARCH_PATH, label: text.back }} title={text.title} action={<CartButton />} />
       <Placed example={exampleOrder} />
     </>
   );

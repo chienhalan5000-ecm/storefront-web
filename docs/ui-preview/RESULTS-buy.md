@@ -1,9 +1,14 @@
 # Design preview: cart, checkout, order placed (ECM-39, ECM-40, ECM-41)
 
+**After the merge with ECM-38, ECM-42 and ECM-43 (2026-12-25):** all buyer screens run on port 3010 from `compose.yaml` as in
+[RESULTS.md](RESULTS.md); the override and port 3012 below are history. Merged code: `check` 87 of 87, `test:browser` 26 of 26. The tables of sizes
+were measured before the merge. The way from a product to the order was tapped through by hand; the list of orders always shows the
+example, so an order with other goods does not appear there.
+
 Three screens of the COD flow with invented data, after `infra/notes/UI-BRIEF.md`, part 2. No request goes to another service and nothing is
 stored on the server. Measured 2026-12-25 on the PC, in containers.
 
-| Ticket | Address on http://100.73.139.102:3012                                               | What is there                                                                                                                                                              |
+| Ticket | Address on http://100.73.139.102:3010                                               | What is there                                                                                                                                                              |
 | ------ | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ECM-39 | `/thiet-ke/gio-hang`                                                                | Groups by shop, choice per item, shop and all, quantity, change of variant in the sheet of the product page, delete with undo, sold out, old and new price, empty state    |
 | ECM-40 | `/thiet-ke/dat-hang`, `?state=no-address`, `price-changed`, `sold-out`, `cod-limit` | Address list and form in a sheet, parcels with their own shipping, voucher of the platform in a sheet, lines of the total, COD; QR and card as "Sắp có"; one order per tap |

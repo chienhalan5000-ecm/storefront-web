@@ -270,7 +270,6 @@ export const purchaseTexts = {
   less: 'Bớt một',
   more: 'Thêm một',
   added: (count: number) => `Đã thêm ${count} sản phẩm vào giỏ hàng`,
-  bought: 'Bản mẫu chưa có trang đặt hàng, sản phẩm được để trong giỏ',
   soon: 'Phần này chưa có trong bản mẫu',
 };
 

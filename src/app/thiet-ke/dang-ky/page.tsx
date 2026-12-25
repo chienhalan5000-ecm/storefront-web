@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { accountTexts as text, authTexts } from '../../../texts.ts';
-import { AccountHeader } from '../account-header.tsx';
+import { TitleHeader } from '../title-header.tsx';
 import { LOGIN_PATH, nextPath, withNext } from '../dang-nhap/next-path.ts';
 import { previewOnly } from '../preview-only.ts';
 import { RegisterForm } from './register-form.tsx';
@@ -13,7 +13,7 @@ export default async function RegisterPage({ searchParams }: PageProps<'/thiet-k
   const login = withNext(LOGIN_PATH, next);
   return (
     <>
-      <AccountHeader back={{ href: login, label: text.backToLogin }} title={authTexts.register} cart={false} />
+      <TitleHeader back={{ href: login, label: text.backToLogin }} title={authTexts.register} />
       <main id="noi-dung" tabIndex={-1} className="mx-auto w-full max-w-112 grow outline-none sm:py-8">
         <div className="bg-page px-4 py-6 sm:rounded-box sm:border sm:border-line sm:px-6">
           <RegisterForm next={next}>
