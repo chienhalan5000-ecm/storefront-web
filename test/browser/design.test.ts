@@ -114,9 +114,11 @@ for (const [name, options] of Object.entries({ phone, desktop })) {
     await checkPage(page, width);
     await page.getByRole('link', { name: 'Giỏ hàng, 6 sản phẩm' }).waitFor();
 
-    const opener = page.getByRole('button', { name: 'Thêm vào giỏ' });
-    await opener.click();
-    const sheet = page.getByRole('dialog');
+    // A phone chooses in the sheet, a desktop on the page itself (ECM-49).
+    const inPage = name === 'desktop';
+    let opener = page.getByRole('button', { name: 'Thêm vào giỏ' });
+    if (!inPage) await opener.click();
+    let sheet = inPage ? page.getByRole('main') : page.getByRole('dialog');
     const confirm = sheet.getByRole('button', { name: 'Thêm vào giỏ' });
     await confirm.click();
     await sheet.getByRole('alert').getByText('Bạn chưa chọn Màu và Size').waitFor();
@@ -134,13 +136,19 @@ for (const [name, options] of Object.entries({ phone, desktop })) {
     await checkPage(page, width);
     await confirm.click();
 
-    await sheet.waitFor({ state: 'detached' });
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
     await page.getByText('Đã thêm 2 sản phẩm vào giỏ hàng').waitFor();
     await page.getByRole('link', { name: 'Giỏ hàng, 8 sản phẩm' }).waitFor();
-    await page.getByRole('button', { name: `Đã chọn ${colours[0]}, ${sizes[1]}` }).waitFor();
+    if (inPage) await page.getByText(`Đã chọn: ${colours[0]}, ${sizes[1]}`).waitFor();
+    else await page.getByRole('button', { name: `Đã chọn ${colours[0]}, ${sizes[1]}` }).waitFor();
     await checkPage(page, width);
 
-    // Only with the keyboard: open, stay inside, close, and be back where it started.
+    // Only with the keyboard: open, stay inside, close, and be back where it started. A desktop has this sheet in the cart.
+    if (inPage) {
+      await page.goto(`${storefront.url}/thiet-ke/gio-hang`);
+      opener = page.getByRole('button', { name: /đổi phân loại/ }).first();
+      sheet = page.getByRole('dialog');
+    }
     await opener.focus();
     await page.keyboard.press('Enter');
     await sheet.waitFor();
