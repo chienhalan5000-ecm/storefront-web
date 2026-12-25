@@ -83,6 +83,25 @@ export const orderTexts = {
   return: 'Trả hàng',
   review: 'Đánh giá',
 };
+export const cancelTexts = {
+  open: 'Huỷ đơn',
+  close: 'Đóng',
+  free: 'Hãng chưa lấy hàng nên huỷ không mất phí.',
+  othersStay: 'Kiện của shop khác vẫn được giao.',
+  question: 'Vì sao bạn huỷ?',
+  reasons: {
+    address: 'Muốn đổi địa chỉ nhận hàng',
+    'change-goods': 'Muốn đổi loại hoặc số lượng',
+    'better-price': 'Tìm được nơi khác giá tốt hơn',
+    'too-slow': 'Giao lâu hơn mong đợi',
+    'not-needed': 'Không còn cần nữa',
+    other: 'Lý do khác',
+  },
+  missing: 'Bạn chưa chọn lý do',
+  keep: 'Giữ đơn',
+  confirm: 'Xác nhận huỷ',
+  done: (shop: string) => `Đã huỷ đơn của ${shop}`,
+};
 
 // Account pages of the design preview (ECM-38). `authTexts` is what the two forms need in the browser.
 export const accountTexts = {
