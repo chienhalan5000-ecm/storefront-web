@@ -13,7 +13,7 @@ export function QuantityStepper({ label, quantity, stock, onChange }: Props) {
         aria-label={text.less}
         disabled={quantity <= 1}
         onClick={() => onChange(quantity - 1)}
-        className="grid size-11 place-items-center disabled:text-line"
+        className="grid size-11 place-items-center rounded-l-box enabled:hover:bg-soft disabled:text-line"
       >
         <Minus className="size-4" />
       </button>
@@ -23,7 +23,7 @@ export function QuantityStepper({ label, quantity, stock, onChange }: Props) {
         aria-label={text.more}
         disabled={quantity >= stock}
         onClick={() => onChange(quantity + 1)}
-        className="grid size-11 place-items-center disabled:text-line"
+        className="grid size-11 place-items-center rounded-r-box enabled:hover:bg-soft disabled:text-line"
       >
         <Plus className="size-4" />
       </button>

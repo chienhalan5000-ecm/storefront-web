@@ -18,7 +18,7 @@ import {
   soldOut,
   valueOf,
 } from './cart.ts';
-import { CartLine } from './cart-line.tsx';
+import { CartLine, COLUMNS } from './cart-line.tsx';
 
 type ChooseProps = {
   lines: Line[];
@@ -54,7 +54,7 @@ function ChooseMany({ lines, label, onChange, className, children }: ChooseProps
 function EmptyCart() {
   const { refillCart } = usePreview();
   return (
-    <div className="flex flex-col items-center rounded-box bg-page px-4 py-12 text-center">
+    <div className="flex flex-col items-center rounded-box bg-page px-4 py-12 text-center lg:py-20">
       <ShoppingCart className="size-14 text-field" strokeWidth={1.25} />
       <h2 className="mt-3 text-lead font-bold">{text.emptyHeading}</h2>
       <p className="mt-1 text-muted">{text.emptyText}</p>
@@ -68,7 +68,35 @@ function EmptyCart() {
   );
 }
 
-function Summary({ cart, onChoose }: { cart: Cart; onChoose: ChooseProps['onChange'] }) {
+/** "Tất cả" lies over the left end of the bar of a phone. On a desktop it starts the row with the names of the columns. */
+function Heading({ cart, onChoose }: { cart: Cart; onChoose: ChooseProps['onChange'] }) {
+  return (
+    <div
+      // As high as the two lines of the amount in the bar, so that both have the same middle.
+      className={`fixed bottom-[max(--spacing(2),env(safe-area-inset-bottom))] left-2 z-20 flex h-[calc(1.6*0.875rem+1.25*1.1875rem)] items-center text-small lg:static lg:h-auto lg:rounded-box lg:bg-page lg:text-muted ${COLUMNS}`}
+    >
+      <ChooseMany
+        lines={cart}
+        label={text.chooseAllLabel}
+        onChange={onChoose}
+        className="flex min-h-11 items-center gap-2 pl-1 lg:justify-center lg:rounded-box lg:pl-0 lg:hover:bg-soft"
+      >
+        <span aria-hidden="true" className="lg:hidden">
+          {text.chooseAll}
+        </span>
+      </ChooseMany>
+      {/* Each amount below says its name itself. */}
+      <div aria-hidden="true" className="hidden lg:contents">
+        <span className="col-span-2">{text.product}</span>
+        <span className="text-right">{text.unitPrice}</span>
+        <span className="text-center">{text.quantity}</span>
+        <span className="text-right">{text.amount}</span>
+      </div>
+    </div>
+  );
+}
+
+function Summary({ cart }: { cart: Cart }) {
   const chosen = chosenLines(cart);
   const buy = text.buy(countOf(chosen));
   return (
@@ -76,16 +104,9 @@ function Summary({ cart, onChoose }: { cart: Cart; onChoose: ChooseProps['onChan
     <section
       data-buy-bar
       aria-label={text.summary}
-      className="fixed inset-x-0 bottom-0 z-10 flex items-center gap-2 border-t border-line bg-page p-2 pb-[max(--spacing(2),env(safe-area-inset-bottom))] lg:sticky lg:top-18 lg:w-80 lg:shrink-0 lg:flex-col lg:items-stretch lg:self-start lg:rounded-box lg:border lg:p-5"
+      className="fixed inset-x-0 bottom-0 z-10 flex items-center gap-2 border-t border-line bg-page p-2 pb-[max(--spacing(2),env(safe-area-inset-bottom))] lg:sticky lg:top-20 lg:flex-col lg:items-stretch lg:rounded-box lg:border-0 lg:p-5"
     >
-      <ChooseMany
-        lines={cart}
-        label={text.chooseAllLabel}
-        onChange={onChoose}
-        className="flex min-h-11 shrink-0 items-center gap-2 pl-1 text-small lg:border-b lg:border-line lg:pb-3"
-      >
-        <span aria-hidden="true">{text.chooseAll}</span>
-      </ChooseMany>
+      <h2 className="hidden font-bold lg:block">{text.summary}</h2>
       <p
         aria-live="polite"
         className="min-w-0 grow text-right leading-tight lg:flex lg:items-baseline lg:justify-between lg:py-2"
@@ -127,10 +148,10 @@ export function CartView() {
     <main
       id="noi-dung"
       tabIndex={-1}
-      className="shop-width flex grow flex-col gap-2 py-2 outline-none lg:flex-row lg:gap-4 lg:py-4"
+      className={`shop-width flex grow flex-col gap-2 py-2 outline-none lg:py-0 lg:pb-4 ${cart.length > 0 ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:content-start lg:items-start lg:gap-4 xl:grid-cols-[minmax(0,1fr)_19rem]' : ''}`}
     >
-      <div className="flex min-w-0 flex-col gap-2 lg:grow lg:gap-4">
-        {cart.length === 0 && <EmptyCart />}
+      <div className="flex min-w-0 flex-col gap-2 lg:gap-3">
+        {cart.length === 0 ? <EmptyCart /> : <Heading cart={cart} onChoose={onChoose} />}
         {byShop(cart).map(({ name, lines }) => (
           <section key={name} aria-label={name} className="rounded-box bg-page">
             <div className="flex items-center border-b border-line pr-3">
@@ -138,7 +159,7 @@ export function CartView() {
                 lines={lines}
                 label={text.chooseShop(name)}
                 onChange={onChoose}
-                className="grid size-11 shrink-0 place-items-center"
+                className="grid size-11 shrink-0 place-items-center lg:rounded-box lg:hover:bg-soft"
               />
               <Store className="mr-2 size-5 shrink-0 text-muted" />
               <h2 className="truncate font-semibold">{name}</h2>
@@ -158,7 +179,7 @@ export function CartView() {
         ))}
       </div>
 
-      {cart.length > 0 && <Summary cart={cart} onChoose={onChoose} />}
+      {cart.length > 0 && <Summary cart={cart} />}
 
       {removed && (
         <output className="fixed inset-x-2 bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] z-20 mx-auto flex max-w-112 items-center gap-2 rounded-box bg-ink pl-4 text-small text-page lg:bottom-6">
@@ -171,7 +192,7 @@ export function CartView() {
               change(removed.before);
               document.getElementById('noi-dung')?.focus();
             }}
-            className="min-h-11 shrink-0 px-4 font-semibold underline underline-offset-4 -outline-offset-3 outline-page"
+            className="min-h-11 shrink-0 px-4 font-semibold underline underline-offset-4 -outline-offset-3 outline-page hover:no-underline"
           >
             {text.undo}
           </button>

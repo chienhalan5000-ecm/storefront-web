@@ -41,7 +41,7 @@ function VariantButton({ line, onConfirm }: { line: Line; onConfirm: (values: st
           setWanted(quantity);
           setOpen(true);
         }}
-        className="group flex min-h-11 max-w-full items-center text-small"
+        className="group flex min-h-11 max-w-full items-center text-small lg:col-start-3 lg:row-start-2 lg:justify-self-start"
       >
         <span className="flex min-w-0 items-center gap-1 rounded-box bg-soft py-0.5 pr-1.5 pl-2.5 group-hover:bg-line">
           <span className="truncate">{values.join(', ')}</span>
@@ -76,6 +76,10 @@ function lineNote(line: Line): string | undefined {
   return line.quantity >= stock ? text.lastPieces(stock) : undefined;
 }
 
+/** The columns of a desktop: choose, picture, product, unit price, quantity, amount, delete. */
+export const COLUMNS =
+  'lg:grid lg:grid-cols-[2.75rem_4rem_minmax(0,1fr)_5.5rem_8.75rem_6.5rem_2.75rem] lg:items-center lg:gap-x-2 xl:grid-cols-[2.75rem_5rem_minmax(0,1fr)_6.5rem_8.75rem_7rem_2.75rem] xl:gap-x-3';
+
 type Props = { line: Line; cart: Cart; onChange: (cart: Cart) => void; onRemove: () => void };
 
 export function CartLine({ line, cart, onChange, onRemove }: Props) {
@@ -85,8 +89,8 @@ export function CartLine({ line, cart, onChange, onRemove }: Props) {
   const price = priceOf(line);
   const note = lineNote(line);
   return (
-    <li className="flex border-b border-line py-3 pr-3 last:border-0">
-      <label className="grid min-h-20 w-11 shrink-0 cursor-pointer place-items-center self-start">
+    <li className={`relative flex border-b border-line py-3 pr-3 last:border-0 lg:pr-0 ${COLUMNS}`}>
+      <label className="grid min-h-20 w-11 shrink-0 cursor-pointer place-items-center self-start lg:row-span-2 lg:row-start-1 lg:self-center lg:rounded-box lg:hover:bg-soft">
         <input
           type="checkbox"
           aria-label={text.chooseLine(goods.name)}
@@ -100,37 +104,35 @@ export function CartLine({ line, cart, onChange, onRemove }: Props) {
         href={`/thiet-ke/san-pham/${goods.id}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative size-20 shrink-0 overflow-hidden rounded-box"
+        className="relative size-20 shrink-0 overflow-hidden rounded-box lg:row-span-2 lg:row-start-1 lg:size-16 lg:hover:opacity-80 xl:size-20"
       >
-        <Picture src={pictureOf(line)} alt="" size={80} className={`size-20 ${gone ? 'opacity-45' : ''}`} />
+        <Picture
+          src={pictureOf(line)}
+          alt=""
+          size={80}
+          className={`size-20 lg:size-16 xl:size-20 ${gone ? 'opacity-45' : ''}`}
+        />
         {gone && (
           <span className="absolute inset-x-0 bottom-0 bg-ink/80 text-center text-tiny font-semibold text-page">
             {text.soldOut}
           </span>
         )}
       </a>
-      <div className="min-w-0 grow pl-3">
-        <div className="flex">
-          <a
-            href={`/thiet-ke/san-pham/${goods.id}`}
-            className={`flex min-h-11 min-w-0 grow items-center text-small leading-snug hover:underline ${gone ? 'text-muted' : ''}`}
-          >
-            <span className="line-clamp-2">{goods.name}</span>
-          </a>
-          <button
-            type="button"
-            aria-label={text.remove(goods.name)}
-            onClick={onRemove}
-            className="-mr-3 grid size-11 shrink-0 place-items-center text-muted hover:text-ink"
-          >
-            <Trash2 className="size-5" />
-          </button>
-        </div>
+      <div className="min-w-0 grow pl-3 lg:contents">
+        <a
+          href={`/thiet-ke/san-pham/${goods.id}`}
+          className={`mr-8 flex min-h-11 items-center text-small leading-snug hover:underline lg:col-start-3 lg:row-start-1 lg:mr-0 ${gone ? 'text-muted' : ''} ${values.length > 0 ? '' : 'lg:row-span-2'}`}
+        >
+          <span className="line-clamp-2">{goods.name}</span>
+        </a>
         {values.length > 0 && (
           <VariantButton line={line} onConfirm={(next, count) => onChange(changeVariant(cart, id, next, count))} />
         )}
-        <div className={`flex flex-wrap items-center gap-x-2 ${gone ? 'py-1' : 'min-h-11'}`}>
-          <p className="flex flex-col leading-tight">
+        <div className={`flex flex-wrap items-center gap-x-2 lg:contents ${gone ? 'py-1' : 'min-h-11'}`}>
+          <p
+            data-price
+            className="flex flex-col leading-tight lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:text-right"
+          >
             {price !== priceSeen && (
               <span className="text-small leading-tight text-muted">
                 <span className="sr-only">{text.oldPrice} </span>
@@ -138,11 +140,13 @@ export function CartLine({ line, cart, onChange, onRemove }: Props) {
                 <span className="sr-only">, {text.newPrice}</span>
               </span>
             )}
-            <span className={`font-bold ${gone ? 'text-muted' : 'text-brand'}`}>{money(price)}</span>
+            <span className={`font-bold lg:font-normal ${gone ? 'text-muted' : 'text-brand lg:text-ink'}`}>
+              {money(price)}
+            </span>
           </p>
           {!gone && (
             // To the right also when a narrow phone has no room for it next to the price.
-            <div className="ml-auto">
+            <div className="ml-auto lg:col-start-5 lg:row-span-2 lg:row-start-1">
               <QuantityStepper
                 label={text.quantityOf(goods.name)}
                 quantity={quantity}
@@ -151,9 +155,30 @@ export function CartLine({ line, cart, onChange, onRemove }: Props) {
               />
             </div>
           )}
+          {!gone && (
+            <p
+              data-amount
+              className="hidden text-right font-bold text-brand lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:block"
+            >
+              <span className="sr-only">{text.amount} </span>
+              {money(price * quantity)}
+            </p>
+          )}
         </div>
-        {note && <p className="mt-2 rounded-box bg-warn-soft px-2.5 py-1 text-small text-warn">{note}</p>}
+        {note && (
+          <p className="mt-2 rounded-box bg-warn-soft px-2.5 py-1 text-small text-warn lg:col-span-4 lg:col-start-3 lg:row-start-3">
+            {note}
+          </p>
+        )}
       </div>
+      <button
+        type="button"
+        aria-label={text.remove(goods.name)}
+        onClick={onRemove}
+        className="absolute top-3 right-0 grid size-11 place-items-center rounded-box text-muted hover:text-ink lg:static lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:hover:bg-soft"
+      >
+        <Trash2 className="size-5" />
+      </button>
     </li>
   );
 }

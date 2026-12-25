@@ -65,7 +65,7 @@ export function CancelButton({ parcelId, shop, summary, alone, startOpen }: Prop
               {REASONS.map((each) => (
                 <label
                   key={each}
-                  className="flex min-h-12 items-center gap-3 border-t border-line first-of-type:border-0 has-checked:font-semibold"
+                  className="flex min-h-12 items-center gap-3 border-t border-line first-of-type:border-0 has-checked:font-semibold hover:text-brand"
                 >
                   <input
                     type="radio"

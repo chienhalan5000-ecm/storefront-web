@@ -28,7 +28,7 @@ export function RatingAndSold({ product }: { product: Product }) {
 
 function ReviewItem({ review }: { review: Review }) {
   return (
-    <li className="border-t border-line py-3 last:pb-0">
+    <li className="border-t border-line py-3 last:pb-0 lg:rounded-box lg:border lg:p-4 lg:last:pb-4">
       <p className="flex items-center justify-between gap-2 text-small">
         <span className="font-semibold">{review.author}</span>
         <Rating rating={review.rating} />
@@ -54,7 +54,7 @@ export function Reviews({ product }: { product: Product }) {
           {designTexts.product.reviewCount(formatCount(product.ratingCount))}
         </span>
       </p>
-      <ul>
+      <ul className="lg:grid lg:grid-cols-3 lg:gap-4">
         {product.reviews.map((review) => (
           <ReviewItem key={review.text} review={review} />
         ))}

@@ -14,12 +14,12 @@ export default async function RegisterPage({ searchParams }: PageProps<'/thiet-k
   return (
     <>
       <TitleHeader back={{ href: login, label: text.backToLogin }} title={authTexts.register} />
-      <main id="noi-dung" tabIndex={-1} className="mx-auto w-full max-w-112 grow outline-none sm:py-8">
-        <div className="bg-page px-4 py-6 sm:rounded-box sm:border sm:border-line sm:px-6">
+      <main id="noi-dung" tabIndex={-1} className="mx-auto w-full max-w-112 grow outline-none sm:py-8 lg:py-12">
+        <div className="bg-page px-4 py-6 sm:rounded-box sm:border sm:border-line sm:px-6 lg:px-8 lg:py-8">
           <RegisterForm next={next}>
             <p className="mt-4 flex items-center justify-center gap-1 text-small text-muted">
               {text.haveAccount}
-              <a href={login} className="flex min-h-11 items-center px-1 font-semibold text-brand">
+              <a href={login} className="flex min-h-11 items-center px-1 font-semibold text-brand hover:underline">
                 {authTexts.logIn}
               </a>
             </p>

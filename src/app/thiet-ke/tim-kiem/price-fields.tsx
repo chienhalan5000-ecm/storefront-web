@@ -41,7 +41,7 @@ export function PriceFields({ legend, minLabel, maxLabel, ranges, ...initial }: 
           />
         ))}
       </div>
-      <ul className="mt-2 grid gap-2 @min-[20rem]:grid-cols-2">
+      <ul className="mt-2 grid gap-2 @min-[20rem]:grid-cols-2 lg:gap-0">
         {ranges.map((range) => {
           const [from, to] = [String(range.min ?? ''), String(range.max ?? '')];
           return (
@@ -54,7 +54,7 @@ export function PriceFields({ legend, minLabel, maxLabel, ranges, ...initial }: 
                   setMin(dotted(from));
                   setMax(dotted(to));
                 }}
-                className="flex min-h-11 items-center justify-center rounded-box border border-line px-2 text-small aria-[current=true]:border-brand aria-[current=true]:bg-brand-soft aria-[current=true]:font-semibold"
+                className="flex min-h-11 items-center justify-center rounded-box border border-line px-2 text-small aria-[current=true]:border-brand aria-[current=true]:bg-brand-soft aria-[current=true]:font-semibold lg:justify-start lg:border-transparent lg:hover:bg-soft"
               >
                 {range.label}
               </a>

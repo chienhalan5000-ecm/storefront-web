@@ -46,6 +46,7 @@
   --radius-box: 0.5rem;
   --container-*: initial;
   --container-page: 72rem;
+  --container-shop: 77.5rem; /* 1200 pixels of content and the room at the sides */
   --container-text: 38rem;
 }
 
@@ -76,6 +77,12 @@
   h3 {
     text-wrap: balance;
   }
+  button:enabled,
+  summary,
+  select:enabled,
+  label:has(:checked, :enabled:is([type='checkbox'], [type='radio'])) {
+    cursor: pointer; /* Tailwind 4 leaves the arrow */
+  }
   :focus-visible {
     outline: 3px solid var(--color-brand);
     outline-offset: 3px;
@@ -93,6 +100,7 @@
   @apply mx-auto w-full max-w-page;
   padding-inline: max(--spacing(2), env(safe-area-inset-left));
   @variant lg {
+    max-width: var(--container-shop);
     padding-inline: --spacing(5);
   }
 }

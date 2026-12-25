@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { cartTexts as text } from '../../../texts.ts';
+import { Header } from '../header.tsx';
 import { previewOnly } from '../preview-only.ts';
 import { SEARCH_PATH } from '../search.ts';
-import { TitleHeader } from '../title-header.tsx';
 import { CartView } from './cart-view.tsx';
 
 export const metadata: Metadata = { title: text.title };
@@ -19,7 +19,11 @@ export default async function CartPage() {
   previewOnly();
   return (
     <>
-      <TitleHeader back={{ href: await cameFrom(), label: text.back }} title={text.title} />
+      <Header
+        back={{ href: await cameFrom(), label: text.back }}
+        here={{ href: '/thiet-ke/gio-hang', label: text.title }}
+        title={text.title}
+      />
       <CartView />
     </>
   );

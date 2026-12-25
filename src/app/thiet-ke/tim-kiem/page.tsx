@@ -34,16 +34,20 @@ function SortRow({ query, filterCount }: { query: Query; filterCount: number }) 
     },
   ];
   return (
-    <div className="border-b border-line bg-page">
-      <div className="shop-width grid grid-cols-4 lg:flex">
-        <nav aria-label={text.sortLabel} className="contents">
+    // On a desktop it stands right of the number of results, which begins the main part: hence the negative margin.
+    <div className="border-b border-line bg-page lg:pointer-events-none lg:z-1 lg:-mb-11 lg:border-0 lg:bg-transparent">
+      <div className="shop-width grid grid-cols-4 lg:flex lg:justify-end">
+        <nav aria-label={text.sortLabel} className="contents lg:pointer-events-auto lg:flex lg:items-center lg:gap-2">
+          <span aria-hidden="true" className="mr-1 hidden text-small text-muted lg:block">
+            {text.sortLabel}
+          </span>
           {links.map(({ label, current, next }) => (
             <a
               key={next}
               href={address(query, { sort: next })}
               aria-current={current ? 'true' : undefined}
               aria-label={label === text.price ? priceLabel : undefined}
-              className="flex min-h-11 items-center justify-center gap-0.5 border-b-2 border-transparent text-small aria-[current=true]:border-brand aria-[current=true]:font-semibold aria-[current=true]:text-brand lg:px-6"
+              className="flex min-h-11 items-center justify-center gap-0.5 border-b-2 border-transparent text-small aria-[current=true]:border-brand aria-[current=true]:font-semibold aria-[current=true]:text-brand lg:rounded-box lg:border lg:border-line lg:bg-page lg:px-4 lg:hover:border-brand"
             >
               {label}
               {label === text.price && <PriceIcon className="size-3.5" />}
@@ -107,7 +111,10 @@ function EmptyResult({ query, filtered }: { query: Query; filtered: boolean }) {
       <ul className="mt-2 flex flex-wrap justify-center gap-2">
         {text.suggestions.map((q) => (
           <li key={q}>
-            <a href={address(parseQuery({ q }))} className="flex min-h-11 items-center rounded-full bg-soft px-4">
+            <a
+              href={address(parseQuery({ q }))}
+              className="flex min-h-11 items-center rounded-full bg-soft px-4 hover:bg-line"
+            >
               {q}
             </a>
           </li>
@@ -127,20 +134,30 @@ export default async function SearchPage({ searchParams }: PageProps<'/thiet-ke/
 
   return (
     <>
-      <Header back={{ href: '/', label: designTexts.backHome }} q={query.q}>
+      <Header
+        back={{ href: '/', label: designTexts.backHome }}
+        here={{ href: address(query), label: text.title }}
+        q={query.q}
+      >
         <SortRow query={query} filterCount={chips.length} />
       </Header>
-      <main id="noi-dung" tabIndex={-1} className="shop-width grow py-2 outline-none lg:flex lg:gap-4 lg:py-4">
+      <main
+        id="noi-dung"
+        tabIndex={-1}
+        className="shop-width grow py-2 outline-none lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-5 lg:pt-0 lg:pb-4"
+      >
         <aside
           id="bo-loc"
           aria-label={text.filterHeading}
-          className="mb-2 hidden scroll-mt-28 rounded-box border border-line bg-page target:block lg:sticky lg:top-29 lg:mb-0 lg:flex lg:max-h-[calc(100dvh-8.25rem)] lg:w-56 lg:shrink-0 lg:self-start"
+          className="mb-2 hidden scroll-mt-28 rounded-box border border-line bg-page target:block lg:sticky lg:top-20 lg:mb-0 lg:flex lg:max-h-[calc(100dvh-8rem)]"
         >
           <FilterForm query={query} />
         </aside>
 
         <div className="min-w-0 grow">
-          <h1 className="px-1 py-1 text-small text-muted">{text.found(found.length, query.q)}</h1>
+          <h1 className="px-1 py-1 text-small text-muted lg:mb-3 lg:flex lg:min-h-11 lg:items-center lg:p-0 lg:pr-110 lg:wrap-anywhere lg:text-lead lg:font-bold lg:text-ink">
+            {text.found(found.length, query.q)}
+          </h1>
           {chips.length > 0 && (
             <ul aria-label={text.activeFilters} className="flex flex-wrap gap-x-2">
               {chips.map(({ label, href }) => (

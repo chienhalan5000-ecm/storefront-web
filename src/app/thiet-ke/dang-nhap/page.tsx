@@ -14,8 +14,8 @@ export default async function LoginPage({ searchParams }: PageProps<'/thiet-ke/d
   return (
     <>
       <TitleHeader back={{ href: next, label: text.backToShop }} title={authTexts.logIn} />
-      <main id="noi-dung" tabIndex={-1} className="mx-auto w-full max-w-112 grow outline-none sm:py-8">
-        <div className="bg-page px-4 py-6 sm:rounded-box sm:border sm:border-line sm:px-6">
+      <main id="noi-dung" tabIndex={-1} className="mx-auto w-full max-w-112 grow outline-none sm:py-8 lg:py-12">
+        <div className="bg-page px-4 py-6 sm:rounded-box sm:border sm:border-line sm:px-6 lg:px-8 lg:py-8">
           <h2 className="text-title font-bold">{text.loginHeading}</h2>
           <p className="mt-1 mb-5 text-muted">{text.loginLead}</p>
           <LoginForm next={next} />

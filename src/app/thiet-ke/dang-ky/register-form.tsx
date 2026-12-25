@@ -66,7 +66,7 @@ function SendAgain({ onAgain }: { onAgain: () => void }) {
         setLeft(WAIT_SECONDS);
         onAgain();
       }}
-      className="min-h-11 text-small font-semibold text-brand"
+      className="min-h-11 text-small font-semibold text-brand hover:underline"
     >
       {text.sendAgain}
     </button>
@@ -108,7 +108,11 @@ function CodeStep({ phone, onBack, onDone }: { phone: string; onBack: () => void
         />
         <div className="mt-1 -mb-2 flex items-center justify-between">
           <SendAgain onAgain={() => say(text.sentAgain)} />
-          <button type="button" onClick={onBack} className="min-h-11 text-small font-semibold text-brand">
+          <button
+            type="button"
+            onClick={onBack}
+            className="min-h-11 text-small font-semibold text-brand hover:underline"
+          >
             {text.otherPhone}
           </button>
         </div>
@@ -153,7 +157,7 @@ function PasswordStep({ onDone }: { onDone: () => void }) {
         {errors.terms && <ErrorText id="dong-y-loi">{text.agreeMissing}</ErrorText>}
         <div className="flex flex-wrap gap-x-5 pl-8">
           {[text.terms, text.privacy].map((label) => (
-            <SoonButton key={label} className="min-h-11 text-small font-semibold text-brand">
+            <SoonButton key={label} className="min-h-11 text-small font-semibold text-brand hover:underline">
               {label}
             </SoonButton>
           ))}

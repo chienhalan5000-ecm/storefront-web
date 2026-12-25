@@ -13,7 +13,7 @@ export function TabRow({ label, children }: { label: string; children: ReactNode
     <nav
       ref={row}
       aria-label={label}
-      className="relative mx-auto flex w-full max-w-page overflow-x-auto [scrollbar-width:none] lg:px-5"
+      className="relative mx-auto flex w-full max-w-page overflow-x-auto [scrollbar-width:none]"
     >
       {children}
     </nav>

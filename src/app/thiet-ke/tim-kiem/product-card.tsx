@@ -6,10 +6,10 @@ import { RatingAndSold } from '../social-proof.tsx';
 /** One place in the grid; the whole card is the link. `eager` for the cards a phone shows first. */
 export function ProductCard({ product, eager }: { product: Product; eager: boolean }) {
   return (
-    <li id={`sp-${product.id}`} className="scroll-mt-28">
+    <li id={`sp-${product.id}`} className="scroll-mt-28 lg:scroll-mt-20">
       <a
         href={`/thiet-ke/san-pham/${product.id}`}
-        className="flex h-full flex-col overflow-hidden rounded-box border border-line bg-page hover:border-brand"
+        className="flex h-full flex-col overflow-hidden rounded-box border border-line bg-page hover:border-brand lg:transition-shadow lg:hover:shadow-md"
       >
         <Picture
           src={product.pictures[0]!}

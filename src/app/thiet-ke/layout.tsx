@@ -13,7 +13,7 @@ export default function PreviewLayout({ children }: LayoutProps<'/thiet-ke'>) {
           {texts.skipToContent}
         </a>
         {children}
-        <footer className="shop-width py-4 text-center text-small text-muted">{designTexts.note}</footer>
+        <footer className="shop-width py-4 text-center lg:mt-auto text-small text-muted">{designTexts.note}</footer>
       </div>
     </PreviewProvider>
   );

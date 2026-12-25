@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
-import { checkoutTexts as text } from '../../../texts.ts';
+import { cartTexts, checkoutTexts as text } from '../../../texts.ts';
+import { Header } from '../header.tsx';
 import { previewOnly } from '../preview-only.ts';
-import { TitleHeader } from '../title-header.tsx';
 import { addresses } from './addresses.ts';
 import { Checkout } from './checkout.tsx';
 import { exampleOrder, stateLines, STATES } from './states.ts';
+
+const CART_PATH = '/thiet-ke/gio-hang';
 
 export const metadata: Metadata = { title: text.title };
 
@@ -14,7 +16,12 @@ export default async function CheckoutPage({ searchParams }: PageProps<'/thiet-k
   const state = STATES.find((each) => each === wanted);
   return (
     <>
-      <TitleHeader back={{ href: '/thiet-ke/gio-hang', label: text.back }} title={text.title} />
+      <Header
+        back={{ href: CART_PATH, label: text.back }}
+        way={[{ href: CART_PATH, label: cartTexts.title }]}
+        here={{ href: '/thiet-ke/dat-hang', label: text.title }}
+        title={text.title}
+      />
       <Checkout
         saved={state === 'no-address' ? [] : addresses}
         fixedLines={state && stateLines(state)}
