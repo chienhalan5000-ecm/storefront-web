@@ -4,13 +4,13 @@ import { notFound } from 'next/navigation';
 import { buttonVariants } from '../../../../components/ui/button.tsx';
 import { formatMoneyRange } from '../../../../format.ts';
 import { designTexts } from '../../../../texts.ts';
-import { type Product, products } from '../../catalogue.ts';
+import { categories, type Product, products } from '../../catalogue.ts';
 import { goodsOf } from '../../gio-hang/cart.ts';
 import { Header } from '../../header.tsx';
 import { Picture } from '../../picture.tsx';
 import { SoonButton } from '../../preview-provider.tsx';
 import { previewOnly } from '../../preview-only.ts';
-import { priceRange, SEARCH_PATH } from '../../search.ts';
+import { address, parseQuery, priceRange, SEARCH_PATH } from '../../search.ts';
 import { Rating, RatingAndSold, Reviews } from '../../social-proof.tsx';
 import { Purchase } from './purchase.tsx';
 
@@ -37,7 +37,7 @@ async function backToResults(id: string): Promise<string> {
 function Gallery({ product }: { product: Product }) {
   const { pictures, name } = product;
   return (
-    <div className="sm:max-lg:mx-auto sm:max-lg:max-w-112 lg:w-112 lg:shrink-0">
+    <div className="sm:max-lg:mx-auto sm:max-lg:max-w-112 lg:w-104 lg:shrink-0 xl:w-112">
       <section
         aria-label={text.pictures}
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- so that the arrow keys can scroll it
@@ -76,7 +76,7 @@ function ShopCard({ shop }: Pick<Product, 'shop'>) {
   return (
     <section
       aria-label={shop.name}
-      className="mt-2 flex items-center gap-3 bg-page p-3 lg:mt-6 lg:rounded-box lg:border lg:border-line"
+      className="flex items-center gap-3 bg-page p-3 lg:gap-4 lg:rounded-box lg:px-5 lg:py-4"
     >
       <span
         aria-hidden="true"
@@ -84,10 +84,12 @@ function ShopCard({ shop }: Pick<Product, 'shop'>) {
       >
         {shop.name.split(' ').at(-2)?.[0]}
       </span>
-      <div className="min-w-0 grow">
-        <h2 className="truncate font-semibold">{shop.name}</h2>
-        <p className="truncate text-small text-muted">{shop.place}</p>
-        <p className="flex items-center gap-2 text-small text-muted">
+      <div className="min-w-0 grow lg:flex lg:items-center lg:gap-8">
+        <div className="min-w-0">
+          <h2 className="truncate font-semibold">{shop.name}</h2>
+          <p className="truncate text-small text-muted">{shop.place}</p>
+        </div>
+        <p className="flex items-center gap-2 text-small text-muted lg:border-l lg:border-line lg:py-2 lg:pl-8">
           <Rating rating={shop.rating} />
           <span className="border-l border-line pl-2">{text.productCount(shop.productCount)}</span>
         </p>
@@ -144,26 +146,36 @@ function Description({ description }: Pick<Product, 'description'>) {
 export default async function ProductPage(props: Props) {
   const product = await load(props);
   const priceText = formatMoneyRange(...priceRange(product), 'VND');
+  const results = await backToResults(product.id);
+  const category = categories.find(({ id }) => id === product.category)!;
   return (
     <>
-      <Header back={{ href: await backToResults(product.id), label: designTexts.backToResults }} />
+      <Header
+        back={{ href: results, label: designTexts.backToResults }}
+        way={[
+          { href: results, label: designTexts.search.title },
+          { href: address(parseQuery({ category: product.category })), label: category.name },
+        ]}
+        here={{ href: `/thiet-ke/san-pham/${product.id}`, label: product.name }}
+      />
       <main
         id="noi-dung"
         tabIndex={-1}
-        className="flex w-full max-w-page grow flex-col gap-2 outline-none sm:mx-auto lg:gap-4 lg:px-5 lg:py-4"
+        className="flex w-full max-w-page grow flex-col gap-2 outline-none sm:mx-auto lg:max-w-shop lg:gap-4 lg:px-5 lg:pb-4"
       >
-        <div className="lg:flex lg:gap-6 lg:rounded-box lg:bg-page lg:p-5">
+        <div className="lg:flex lg:gap-8 lg:rounded-box lg:bg-page lg:p-5">
           <Gallery product={product} />
           <div className="min-w-0 grow">
-            <div className="flex flex-col gap-1 bg-page p-3 lg:mb-4 lg:p-0">
-              <p className="text-title font-bold text-brand">{priceText}</p>
-              <h1 className="text-body font-semibold text-wrap lg:order-first lg:text-title">{product.name}</h1>
+            <div className="flex flex-col gap-1 bg-page p-3 lg:p-0">
+              {/* A desktop has the price of the choice, next to it. */}
+              <p className="text-title font-bold text-brand lg:hidden">{priceText}</p>
+              <h1 className="text-body font-semibold text-wrap lg:text-title">{product.name}</h1>
               <RatingAndSold product={product} />
             </div>
             <Purchase goods={goodsOf(product)} priceText={priceText} />
-            <ShopCard shop={product.shop} />
           </div>
         </div>
+        <ShopCard shop={product.shop} />
         <div className="grid gap-2 lg:grid-cols-2 lg:gap-4">
           <Attributes attributes={product.attributes} />
           <Description description={product.description} />
