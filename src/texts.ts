@@ -1,4 +1,4 @@
-// Every text a buyer reads, in one place. A second language is a second object of the same type; README.md has the steps.
+// Every text a buyer reads, in one place.
 export const LOCALE = 'vi';
 
 // Orders in the design preview (ECM-42, ECM-43).

@@ -62,16 +62,6 @@ Rules that are easy to miss:
 - **Money** is an integer in the smallest unit plus a currency code: `formatMoney(150000, 'VND')`.
 - **Logs:** `console.warn('What failed', error)`. Never log personal data or an answer of the bff.
 
-## A second language
-
-`texts.ts` and `format.ts` are the only files that know the language. The step touches every page once:
-
-1. `en.ts` with the type of `texts`; the compiler lists what is missing.
-2. The pages move to `app/[lang]`, and `proxy.ts` rewrites addresses without a prefix to `vi`, so none of them changes.
-3. Pages choose `texts` and the formats by `lang` instead of importing them, and get `hreflang` links.
-
-The fewer pages exist, the cheaper this is. A library starts to pay with sentences that have plurals.
-
 ## Settings
 
 | Variable                                           | Meaning                                                                     |
