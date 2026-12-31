@@ -1,3 +1,4 @@
+import { connection } from 'next/server';
 import { BffError, checkHealth } from '../../bff.ts';
 import { formatDateTime } from '../../format.ts';
 import { texts } from '../../texts.ts';
@@ -14,6 +15,7 @@ async function isShopOpen(): Promise<boolean> {
 }
 
 export default async function HomePage() {
+  await connection(); // ask the bff at each visit, not while building
   const open = await isShopOpen();
   const now = new Date();
   const { home } = texts;

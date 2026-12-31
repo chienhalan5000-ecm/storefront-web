@@ -33,10 +33,11 @@ It is on http://100.73.139.102:3000, through Tailscale only. Traces are in Jaege
       bff.ts                   the only file that calls the bff: timeout, BffError, traceparent
       texts.ts                 every text a buyer reads
       format.ts                money, time and counts, with Intl
-      proxy.ts                 runs before every page: Content-Security-Policy, and `noindex` outside production
+      proxy.ts                 runs before every page: 404 for the design preview in production, `noindex` elsewhere
       config.ts                every environment variable, checked at start
       json-console.ts          makes `console` write JSON lines; loaded by Node.js before Next.js
       instrumentation*.ts, tracing.ts    start, traces, stop
+    next.config.ts             the security headers, Content-Security-Policy included; the same for every page
     test/                      starts the built server as a process, with a small bff; support.ts has the helpers
     test/browser/              the main path in Chromium, with an accessibility check
     docs/                      screenshots
@@ -51,6 +52,13 @@ It is on http://100.73.139.102:3000, through Tailscale only. Traces are in Jaege
 
 Rules that are easy to miss:
 
+- **Built in advance, or for each visit.** Next.js builds a page once, with the image, unless it reads `headers()`, `cookies()`,
+  `searchParams` or calls `await connection()`. A page that is the same for everyone should stay that way: it is several times
+  faster. A page that asks the bff at each visit, or that belongs to one buyer, needs one of the four. `npm run build` lists which
+  is which, and `test/headers.test.ts` holds the list.
+- **What depends on `APP_ENV` goes into `proxy.ts`.** A page built in advance is rendered before the setting exists.
+- **Escaping is the only thing that stops injected scripts** ([ADR 0030](https://chienhalan5000.atlassian.net/wiki/spaces/ECM/pages/100046)).
+  Never `dangerouslySetInnerHTML`. A new page that shows what people typed gets a step in `test/browser/typed-text.test.ts`.
 - **Wait for the data, then render.** With `<Suspense>` the status 200 is sent before the bff answers, so a missing product
   could no longer be a 404, and without JavaScript the content would not appear.
 - **`'use client'` only for what a browser must do**, on the smallest component. Never pass it an object of the bff as it is:

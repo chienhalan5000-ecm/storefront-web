@@ -9,7 +9,6 @@ import { formatMoney, formatMoneyRange } from '../../../format.ts';
 import { designTexts } from '../../../texts.ts';
 import { categories } from '../catalogue.ts';
 import { Header } from '../header.tsx';
-import { previewOnly } from '../preview-only.ts';
 import { address, parseQuery, type Query, search } from '../search.ts';
 import { FilterForm } from './filter-form.tsx';
 import { FilterSheet } from './filter-sheet.tsx';
@@ -125,7 +124,6 @@ function EmptyResult({ query, filtered }: { query: Query; filtered: boolean }) {
 }
 
 export default async function SearchPage({ searchParams }: PageProps<'/thiet-ke/tim-kiem'>) {
-  previewOnly();
   const query = parseQuery(await searchParams);
   const found = search(query);
   const shown = found.slice(0, query.page * PAGE_SIZE);

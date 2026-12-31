@@ -38,7 +38,7 @@ committed `compose.yaml` still describes the preview on 3010.
 - The amounts are computed from the lines and tested against section 5 of the business document: 480.000, 295.000, 775.000.
 - The tests of the rules and of the pages ran red before the code existed. Then five defects made on purpose each turned a test red: no
   guard against the second tap, sold-out items that can be chosen, no COD limit, a new price that needs no consent, no guard in the layout.
-- That last test found a real leak: the 404 page of production carried the invented cart. `layout.tsx` now calls `previewOnly()` as well.
+- That last test found a real leak: the 404 page of production carried the invented cart. `layout.tsx` then called `previewOnly()` as well; since ECM-75 `proxy.ts` closes the whole preview.
 - What is typed as an address: no request, not in the storage, cookie or address of the page (browser test).
 
 | Chromium 161, cache off, 390 px | JavaScript | before (3010) |

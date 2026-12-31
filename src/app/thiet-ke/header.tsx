@@ -3,14 +3,16 @@ import ChevronRight from 'lucide-react/icons/chevron-right';
 import ClipboardList from 'lucide-react/icons/clipboard-list';
 import Search from 'lucide-react/icons/search';
 import User from 'lucide-react/icons/user';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { authTexts, designTexts, orderTexts, texts } from '../../texts.ts';
 import { LOGIN_PATH, nextPath, withNext } from './dang-nhap/next-path.ts';
 import { ORDERS_PATH } from './don-mua/orders.ts';
 import { CartButton } from './preview-provider.tsx';
+import { ResultsLink } from './results-link.tsx';
 import { SEARCH_PATH } from './search.ts';
 
-type Place = { href: string; label: string };
+/** `card`: the id of a product. The link then leads back to the results it was opened from. */
+type Place = { href: string; label: string; card?: string };
 type Props = {
   /** The arrow of a phone. A desktop has breadcrumbs instead: `way`, then `here`. */
   back: Place;
@@ -28,6 +30,20 @@ type Props = {
   children?: ReactNode;
 };
 
+type PlaceLinkProps = { to: Place } & Omit<ComponentProps<'a'>, 'href'>;
+
+function PlaceLink({ to: { href, card }, children, ...props }: PlaceLinkProps) {
+  return card ? (
+    <ResultsLink href={href} card={card} {...props}>
+      {children}
+    </ResultsLink>
+  ) : (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  );
+}
+
 /** The coloured bar stays at the top. On a desktop the header is no box of its own (`contents`), so that the bar can stay
  *  while the breadcrumbs and the title scroll away. */
 export function Header({ back, way = [], here, q = '', title, titleLook = 'lg:mb-3', cart = false, children }: Props) {
@@ -39,13 +55,13 @@ export function Header({ back, way = [], here, q = '', title, titleLook = 'lg:mb
     <header className="sticky top-0 z-10 lg:contents">
       <div className="bg-brand text-on-brand lg:sticky lg:top-0 lg:z-10">
         <div className="shop-width flex h-14 items-center gap-1 lg:h-16 lg:gap-5">
-          <a
-            href={back.href}
+          <PlaceLink
+            to={back}
             aria-label={back.label}
             className="grid size-11 shrink-0 place-items-center outline-on-brand lg:hidden"
           >
             <ArrowLeft />
-          </a>
+          </PlaceLink>
           <a
             href="/"
             aria-label={texts.homeLink}
@@ -95,11 +111,11 @@ export function Header({ back, way = [], here, q = '', title, titleLook = 'lg:mb
 
       <nav aria-label={designTexts.way} className="hidden lg:block">
         <ol className="shop-width flex h-12 items-center text-small text-muted">
-          {[{ href: '/', label: designTexts.home }, ...way].map(({ href, label }) => (
-            <li key={label} className="flex shrink-0 items-center">
-              <a href={href} className="flex min-h-11 items-center hover:text-brand hover:underline">
-                {label}
-              </a>
+          {[{ href: '/', label: designTexts.home }, ...way].map((place) => (
+            <li key={place.label} className="flex shrink-0 items-center">
+              <PlaceLink to={place} className="flex min-h-11 items-center hover:text-brand hover:underline">
+                {place.label}
+              </PlaceLink>
               <ChevronRight className="mx-1.5 size-4" />
             </li>
           ))}

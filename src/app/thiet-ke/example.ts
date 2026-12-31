@@ -17,6 +17,7 @@ export function exampleProducts(generated: Product[]): Product[] {
   const shirt = like('/ao-thun/trang/');
   const trousers = like('/quan-jean/den/');
   const vase = like('/noi/');
+  const notebook = like('/so-tay/');
   const sewing = { name: 'Nhà May An Nhiên', place: 'TP. Hồ Chí Minh', rating: 4.8, productCount: 126 };
   const pottery = { name: 'Gốm Mộc Lam', place: 'Hà Nội', rating: 4.9, productCount: 58 };
 
@@ -64,6 +65,17 @@ export function exampleProducts(generated: Product[]): Product[] {
         ...vase.description.slice(1),
       ],
       reviews: vase.reviews.map((review) => ({ ...review, variant: '' })),
+    },
+    {
+      // What a seller may type. Every page must show it as text: test/browser/typed-text.test.ts.
+      ...notebook,
+      id: '2004',
+      name: 'Sổ tay học lập trình <script>window.injected = 1</script>',
+      description: [
+        'Trang bìa in dòng </script><script>window.injected = 1</script> như trong bài học đầu tiên.',
+        '<img src="x" onerror="window.injected = 1">',
+        ...notebook.description.slice(1),
+      ],
     },
   ];
 }

@@ -8,27 +8,43 @@ before(async () => {
 });
 after(() => storefront.stop());
 
-for (const path of ['/', '/khong-co-trang-nay']) {
-  test(`${path} allows only scripts with the nonce of this one answer`, async () => {
-    const nonces = [];
-    for (let i = 0; i < 2; i++) {
-      const response = await fetch(storefront.url + path);
-      const policy = response.headers.get('content-security-policy') ?? '';
-      const nonce = /script-src 'nonce-([^']+)' 'strict-dynamic';/.exec(policy)?.[1];
-      assert.ok(nonce, policy);
-      assert.ok(!policy.includes('unsafe'), policy);
-      assert.match(policy, /default-src 'self';.*object-src 'none';.*base-uri 'none';.*frame-ancestors 'none'/);
-      // The dev site is opened over plain HTTP; this directive would send the browser to HTTPS, where nothing listens.
-      assert.ok(!policy.includes('upgrade-insecure-requests'));
+const POLICY =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; " +
+  "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const PRODUCT = '/thiet-ke/san-pham/1001';
+/** The home page asks the bff at each visit; the others differ between addresses or buyers. */
+const PER_VISIT = [
+  '/',
+  '/thiet-ke/tim-kiem',
+  '/thiet-ke/gio-hang',
+  '/thiet-ke/dat-hang',
+  '/thiet-ke/dat-hang/thanh-cong',
+  '/thiet-ke/don-mua',
+  '/thiet-ke/don-mua/ECM2612250001-1',
+];
 
-      const scripts = (await response.text()).match(/<script[^>]*>/g) ?? [];
-      assert.ok(scripts.length > 0);
-      for (const script of scripts) assert.ok(script.includes(`nonce="${nonce}"`), script);
-      nonces.push(nonce);
-    }
-    assert.notEqual(nonces[0], nonces[1]);
-  });
-}
+test('every page has the same Content-Security-Policy', async () => {
+  for (const path of [...PER_VISIT, PRODUCT, '/thiet-ke/dang-nhap', '/thiet-ke/dang-ky', '/khong-co-trang-nay']) {
+    assert.equal((await fetch(storefront.url + path)).headers.get('content-security-policy'), POLICY, path);
+  }
+});
+
+test('the product page is built in advance and may be kept', async () => {
+  const { status, headers } = await fetch(storefront.url + PRODUCT);
+  assert.equal(status, 200);
+  assert.ok(headers.has('x-nextjs-prerender'));
+  assert.match(headers.get('cache-control') ?? '', /s-maxage=/);
+  assert.doesNotMatch(headers.get('cache-control') ?? '', /no-store/);
+  assert.equal(headers.get('x-robots-tag'), 'noindex, nofollow');
+});
+
+test('a page that differs between addresses, buyers or moments is rendered for each visit and never kept', async () => {
+  for (const path of PER_VISIT) {
+    const { status, headers } = await fetch(storefront.url + path);
+    assert.equal(status, 200, path);
+    assert.match(headers.get('cache-control') ?? '', /no-store/, path);
+  }
+});
 
 test('sends the other security headers and does not name the framework', async () => {
   const { headers } = await fetch(storefront.url);

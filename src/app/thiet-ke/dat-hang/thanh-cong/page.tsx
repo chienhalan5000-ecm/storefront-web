@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { orderTexts, placedTexts as text } from '../../../../texts.ts';
 import { ORDERS_PATH } from '../../don-mua/orders.ts';
 import { Header } from '../../header.tsx';
-import { previewOnly } from '../../preview-only.ts';
 import { SEARCH_PATH } from '../../search.ts';
 import { exampleOrder } from '../states.ts';
 import { Placed } from './placed.tsx';
 
 export const metadata: Metadata = { title: text.title };
 
-export default function PlacedPage() {
-  previewOnly();
+export default async function PlacedPage() {
+  await connection(); // an order belongs to one buyer, so its page is never kept
   return (
     <>
       <Header

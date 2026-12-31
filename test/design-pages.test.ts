@@ -33,6 +33,39 @@ test('the preview does not exist in production', async () => {
   await production.stop();
 });
 
+test('no way of writing the address opens the preview in production', async () => {
+  const production = await Storefront.start({ APP_ENV: 'production', HOSTNAME: '0.0.0.0' }); // the address of the image
+  const product = `/san-pham/${withGroups.id}`;
+  const paths = [
+    '/thiet-ke',
+    `/thiet%2Dke${product}`,
+    `/%74hiet-ke${product}`,
+    `/%2574hiet-ke${product}`,
+    `//thiet-ke${product}`,
+    `/x/%2e%2e/thiet-ke${product}`,
+    `/_next/static/..%2f..%2fthiet-ke${product}`,
+    `/thiet-ke${product}/`,
+    `/thiet-ke${product}.rsc`,
+    `/thiet-ke${product}.html`,
+    `/_next/data/x/thiet-ke${product}.json`,
+    `/thiet-ke${product}?_rsc=1`,
+  ];
+  const asks: Record<string, string>[] = [{}, { rsc: '1' }, { rsc: '1', 'next-router-prefetch': '1' }];
+  asks.push({ rsc: '1', 'next-router-prefetch': '1', 'next-router-segment-prefetch': '/_tree' });
+  asks.push({ 'x-middleware-subrequest': 'src/proxy:src/proxy:src/proxy:src/proxy:src/proxy' });
+  asks.push({ 'x-forwarded-proto': 'https', 'x-forwarded-host': 'shop.example' }); // behind a proxy that ends TLS
+  for (const path of paths) {
+    for (const headers of asks) {
+      const response = await fetch(production.url + path, { headers });
+      const text = await response.text();
+      const what = `${path} ${JSON.stringify(headers)}: ${response.status}`;
+      assert.equal(response.status, 404, what);
+      assert.ok(!text.includes(withGroups.name) && !text.includes(withGroups.shop.name), what);
+    }
+  }
+  await production.stop();
+});
+
 test('what the server sends has no inline style and is no page for search engines', async () => {
   for (const path of pages.slice(0, 2)) {
     const { status, html } = await open(path);
@@ -90,10 +123,8 @@ test('the way back leads to the same results, and never to another site', async 
   const path = `/thiet-ke/san-pham/${withGroups.id}`;
   const back = async (referer: string) =>
     /<a href="([^"]*)"[^>]*aria-label="Quay lại/.exec((await open(path, { referer })).html)?.[1];
-  assert.equal(
-    await back(`${storefront.url}${SEARCH}?q=ao&sort=newest`),
-    `${SEARCH}?q=ao&amp;sort=newest#sp-${withGroups.id}`,
-  );
+  // The page is the same for everyone, so the browser finds the results: test/browser/way-back.test.ts.
+  assert.equal(await back(`${storefront.url}${SEARCH}?q=ao&sort=newest`), SEARCH);
   assert.equal(await back('https://example.com/thiet-ke/tim-kiem-gia?q=x'), SEARCH);
   assert.equal(await back('not an address'), SEARCH);
 });
