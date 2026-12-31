@@ -12,6 +12,7 @@ const POLICY =
   "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; " +
   "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 const PRODUCT = '/thiet-ke/san-pham/1001';
+/** The home page asks the bff at each visit; the others differ between addresses or buyers. */
 const PER_VISIT = [
   '/',
   '/thiet-ke/tim-kiem',

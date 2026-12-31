@@ -47,6 +47,10 @@ test('a script typed into the name or the description of a product is text on ev
   await page.getByRole('link', { name: typed.name, exact: true }).waitFor();
   await nothingRan();
 
+  await page.goto(`${storefront.url}/thiet-ke/dat-hang`);
+  await page.getByRole('main').getByText(typed.name, { exact: true }).waitFor();
+  await nothingRan();
+
   await page.goto(`${storefront.url}/thiet-ke/tim-kiem?q=script`);
   assert.equal(await page.locator(`#sp-${typed.id} h2`).textContent(), typed.name);
   await nothingRan();

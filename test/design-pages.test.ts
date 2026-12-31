@@ -34,7 +34,7 @@ test('the preview does not exist in production', async () => {
 });
 
 test('no way of writing the address opens the preview in production', async () => {
-  const production = await Storefront.start({ APP_ENV: 'production' });
+  const production = await Storefront.start({ APP_ENV: 'production', HOSTNAME: '0.0.0.0' }); // the address of the image
   const product = `/san-pham/${withGroups.id}`;
   const paths = [
     '/thiet-ke',
@@ -53,12 +53,13 @@ test('no way of writing the address opens the preview in production', async () =
   const asks: Record<string, string>[] = [{}, { rsc: '1' }, { rsc: '1', 'next-router-prefetch': '1' }];
   asks.push({ rsc: '1', 'next-router-prefetch': '1', 'next-router-segment-prefetch': '/_tree' });
   asks.push({ 'x-middleware-subrequest': 'src/proxy:src/proxy:src/proxy:src/proxy:src/proxy' });
+  asks.push({ 'x-forwarded-proto': 'https', 'x-forwarded-host': 'shop.example' }); // behind a proxy that ends TLS
   for (const path of paths) {
     for (const headers of asks) {
       const response = await fetch(production.url + path, { headers });
       const text = await response.text();
       const what = `${path} ${JSON.stringify(headers)}: ${response.status}`;
-      assert.notEqual(response.status, 200, what);
+      assert.equal(response.status, 404, what);
       assert.ok(!text.includes(withGroups.name) && !text.includes(withGroups.shop.name), what);
     }
   }
