@@ -60,7 +60,7 @@ for (const [name, screen] of Object.entries(screens)) {
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Đi tới nội dung chính');
     await page.keyboard.press('Enter');
-    assert.match(page.url(), /#noi-dung$/);
+    await page.waitForURL(/#noi-dung$/); // a busy browser changes the address some time after the key
 
     assert.deepEqual(problems, []);
     await context.close();
