@@ -51,7 +51,7 @@ test('sends the other security headers and does not name the framework', async (
   assert.equal(headers.get('x-content-type-options'), 'nosniff');
   assert.equal(headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   assert.match(headers.get('permissions-policy') ?? '', /camera=\(\)/);
-  assert.match(headers.get('cache-control') ?? '', /no-store/); // a cached page would carry an old nonce
+  assert.match(headers.get('cache-control') ?? '', /no-store/); // the home page asks the bff at each visit
   assert.equal(headers.get('x-powered-by'), null);
 });
 
