@@ -5,7 +5,6 @@ import { buttonVariants } from '../../../components/ui/button.tsx';
 import { formatDate, formatMoney } from '../../../format.ts';
 import { orderTexts as text } from '../../../texts.ts';
 import { Header } from '../header.tsx';
-import { previewOnly } from '../preview-only.ts';
 import { SEARCH_PATH } from '../search.ts';
 import { AccountMenu } from './account-menu.tsx';
 import { GoodsLine } from './goods-line.tsx';
@@ -114,7 +113,6 @@ function Empty({ tab }: { tab: Tab }) {
 }
 
 export default async function OrdersPage({ searchParams }: PageProps<'/thiet-ke/don-mua'>) {
-  previewOnly();
   const params = await searchParams;
   const tab = parseTab(params['tab']);
   // `?state=empty` shows someone who has never ordered.

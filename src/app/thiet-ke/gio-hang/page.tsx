@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { cartTexts as text } from '../../../texts.ts';
 import { Header } from '../header.tsx';
-import { previewOnly } from '../preview-only.ts';
 import { SEARCH_PATH } from '../search.ts';
 import { CartView } from './cart-view.tsx';
 
@@ -16,7 +15,6 @@ async function cameFrom(): Promise<string> {
 }
 
 export default async function CartPage() {
-  previewOnly();
   return (
     <>
       <Header

@@ -1,25 +1,14 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
-/** Runs before every page. Next.js finds the nonce in the request header and puts it on each script it writes. */
+/** Runs before every page, also before one that was built in advance: what depends on APP_ENV cannot be decided in a page. */
 export function proxy(request: NextRequest) {
-  const nonce = crypto.randomUUID();
-  const development = process.env.NODE_ENV === 'development'; // `next dev` needs eval and inline styles
-  const policy = [
-    "default-src 'self'",
-    `script-src 'nonce-${nonce}' 'strict-dynamic'${development ? " 'unsafe-eval'" : ''}`,
-    `style-src 'self'${development ? " 'unsafe-inline'" : ''}`,
-    "img-src 'self' data:",
-    "object-src 'none'",
-    "base-uri 'none'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
-  ].join('; ');
-
-  const headers = new Headers(request.headers);
-  headers.set('content-security-policy', policy);
-  const response = NextResponse.next({ request: { headers } });
-  response.headers.set('content-security-policy', policy);
-  if (process.env['APP_ENV'] !== 'production') response.headers.set('x-robots-tag', 'noindex, nofollow');
+  const production = process.env['APP_ENV'] === 'production';
+  // The design preview has invented data. In production an address without a page answers in its place: the 404 page.
+  if (production && request.nextUrl.pathname.startsWith('/thiet-ke')) {
+    return NextResponse.rewrite(new URL('/khong-co-trang-nay', request.url));
+  }
+  const response = NextResponse.next();
+  if (!production) response.headers.set('x-robots-tag', 'noindex, nofollow');
   return response;
 }
 

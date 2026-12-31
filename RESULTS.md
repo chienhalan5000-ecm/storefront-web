@@ -27,9 +27,13 @@ browser files, which had nothing to find yet. Now:
 errors of the bff ignored, production not indexed, framework named, `traceparent` not sent, the visited address in a span,
 last spans not sent, idle connections kept, no limit for a hanging client, readiness that depends on the bff, the address of
 the bff in a client component, plain text log, wrong time zone, money in the wrong unit, text too pale, an inline style, a
-page wider than a phone (this one passed at first; the test was wrong and is fixed). Two stop the build: pages built in
-advance, and `config.ts` in a client component. One is not noticed: `proxy.ts` without the policy in the _request_
-header. Next.js 16.5.3 finds the nonce anyway; the line stays because its documentation asks for it.
+page wider than a phone (this one passed at first; the test was wrong and is fixed). Two stop the build: a home page built in
+advance, and `config.ts` in a client component. The last one was about the policy of that day, which is gone (ECM-75).
+
+**The fixed policy and the page built in advance (ECM-75, 2026-12-31).** 11 more defects, one at a time. 10 turn a test red: the
+preview open in production, the order page or the product page rendered at the wrong moment, a directive missing, no `noindex`,
+a way back to the address of another site, no way back to the results, and the name (product page, search) or the description of a
+product written without escaping. The home page without `connection()` stops the build.
 
 **A defect the tests missed.** The first image did not start: `json-console.ts` imported a file that the standalone output
 does not contain. The tests ran it next to the full `node_modules`. They now start exactly the folder the image gets.
@@ -40,8 +44,7 @@ The bff does not exist, so the running site shows "Sàn tạm thời chưa sẵn
 [phone](docs/phone.png).
 
     $ curl -i 'http://100.73.139.102:3000/?q=ao+thun+0912345678'
-    200, content-security-policy: default-src 'self'; script-src 'nonce-7ba029cc-...' 'strict-dynamic'; style-src 'self';
-    img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+    200, content-security-policy: (the policy of that day; the one since ECM-75 is under Choices)
     x-robots-tag: noindex, nofollow
 
     $ GET http://100.73.139.102:16686/api/traces/2f10cf94294323b52d119cf78147aa7e     (13 spans, some left out here)
@@ -76,18 +79,20 @@ it: with JavaScript turned off all texts and the "Thử lại" link are there. A
 
 ## Choices
 
-**Content-Security-Policy with a nonce per answer. It costs the caching of pages.**
+**One fixed Content-Security-Policy, so that a page can be built in advance** (ADR 0030, ECM-75, 2026-12-31). Next.js writes the
+data of a page into inline scripts, and the policy allows them with `'unsafe-inline'`. A policy that tells its own scripts from
+injected ones needs a new code in each answer, and then no page can be kept.
 
-|                                                            | Pages per second, one core | Inline scripts the policy cannot tell apart |
-| ---------------------------------------------------------- | -------------------------- | ------------------------------------------- |
-| nonce, page rendered per request, with a call to a bff     | 248 and 263                | 0 of 10 script tags                         |
-| no nonce, page built in advance (measured on the 404 page) | 1312 and 1416              | 7 of 14                                     |
-| the same with the hashes of Next.js (`experimental.sri`)   | not measured               | 7 of 14                                     |
-
-The hashes cover files, not the inline scripts in which Next.js sends the page data, so that way needs `'unsafe-inline'` or
-breaks the page. A nonce must be new for each answer, so neither Next.js nor Cloudflare can keep a finished page. Data can
-still be cached, in the bff or with `fetch`. At the 2,800 searches and product pages per second of the architecture
-document this is about 11 cores for rendering, which its section 9 does not count.
+- **Gain:** the product page of the design preview gives about 6 times as many pages per second on one core, and one visitor waits
+  1 to 2 ms instead of about 8. Measured on this code against the version before it, with invented data and no call to a bff:
+  [labs/csp](https://github.com/chienhalan5000-ecm/infra/blob/main/labs/csp/RESULTS.md).
+- **Price:** an injected inline script runs. Escaping is the only layer against it. Scripts from another host, forms to another
+  host, tracking pictures and inline styles stay blocked.
+- **Only pages that are the same for everyone gain.** Home, search, cart, checkout and orders are still rendered for each visit.
+- **The hashes of Next.js (`experimental.sri`) are no way out:** they cover files, not the inline scripts.
+- **The way back to the results** is found in the browser (`results-link.tsx`), because a page built in advance cannot read who
+  asks for it. Without JavaScript the link leads to the empty search.
+- **The design preview is closed in `proxy.ts`,** the one place that still runs at each visit.
 
 **Tailwind CSS, not CSS Modules.** Both ship no JavaScript and work with the policy. For a shop with many pages by several
 authors: Tailwind has one stylesheet that stops growing when the classes repeat, and with its own palette removed the design

@@ -12,7 +12,6 @@ import { cancelTexts, orderTexts as text } from '../../../../texts.ts';
 import { Header } from '../../header.tsx';
 import { products } from '../../catalogue.ts';
 import { SoonButton } from '../../preview-provider.tsx';
-import { previewOnly } from '../../preview-only.ts';
 import { AccountMenu } from '../account-menu.tsx';
 import { COLUMNS, GoodsLine } from '../goods-line.tsx';
 import { loadParcels } from '../load.ts';
@@ -38,7 +37,6 @@ import { CopyButton } from './copy-button.tsx';
 type Props = PageProps<'/thiet-ke/don-mua/[parcel]'>;
 
 async function load({ params }: Props): Promise<{ parcel: Parcel; others: Parcel[] }> {
-  previewOnly();
   const { parcel: id } = await params;
   const all = await loadParcels();
   const parcel = all.find((each) => each.id === id) ?? notFound();

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { buttonVariants } from '../../../../components/ui/button.tsx';
 import { formatMoneyRange } from '../../../../format.ts';
@@ -9,7 +8,6 @@ import { goodsOf } from '../../gio-hang/cart.ts';
 import { Header } from '../../header.tsx';
 import { Picture } from '../../picture.tsx';
 import { SoonButton } from '../../preview-provider.tsx';
-import { previewOnly } from '../../preview-only.ts';
 import { address, parseQuery, priceRange, SEARCH_PATH } from '../../search.ts';
 import { Rating, RatingAndSold, Reviews } from '../../social-proof.tsx';
 import { Purchase } from './purchase.tsx';
@@ -17,20 +15,19 @@ import { Purchase } from './purchase.tsx';
 type Props = PageProps<'/thiet-ke/san-pham/[id]'>;
 const text = designTexts.product;
 
+// Built once, with the image, so nothing here may depend on a visit or on the environment. Other addresses are a 404.
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return products.map(({ id }) => ({ id }));
+}
+
 async function load({ params }: Props): Promise<Product> {
-  previewOnly();
   const { id } = await params;
   return products.find((product) => product.id === id) ?? notFound();
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   return { title: (await load(props)).name };
-}
-
-/** Back to the results the buyer came from, at the same card. Only the search words of the referring address are used. */
-async function backToResults(id: string): Promise<string> {
-  const referer = URL.parse((await headers()).get('referer') ?? '');
-  return referer?.pathname === SEARCH_PATH ? `${SEARCH_PATH}${referer.search}#sp-${id}` : SEARCH_PATH;
 }
 
 /** Swiped sideways. Each picture carries its own "1/5", so this needs no JavaScript. */
@@ -146,14 +143,14 @@ function Description({ description }: Pick<Product, 'description'>) {
 export default async function ProductPage(props: Props) {
   const product = await load(props);
   const priceText = formatMoneyRange(...priceRange(product), 'VND');
-  const results = await backToResults(product.id);
+  const results = { href: SEARCH_PATH, card: product.id };
   const category = categories.find(({ id }) => id === product.category)!;
   return (
     <>
       <Header
-        back={{ href: results, label: designTexts.backToResults }}
+        back={{ ...results, label: designTexts.backToResults }}
         way={[
-          { href: results, label: designTexts.search.title },
+          { ...results, label: designTexts.search.title },
           { href: address(parseQuery({ category: product.category })), label: category.name },
         ]}
         here={{ href: `/thiet-ke/san-pham/${product.id}`, label: product.name }}

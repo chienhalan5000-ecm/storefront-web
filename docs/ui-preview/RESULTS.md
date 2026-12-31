@@ -111,7 +111,7 @@ Data and code
   code. The word lists are ours. Pictures are SVG drawings made by a route on our own host, in the colour of the variant.
 - Rating, sold count and reviews are in `social-proof.tsx`; cart, chat and messages in `preview-provider.tsx`; both can be dropped.
 - The root layout has no header any more; `site-shell.tsx` has it, for the home page and the 404.
-- `previewOnly()` is called by each page and route, not by the layout, because a layout does not guard its pages.
+- In production `proxy.ts` answers 404 for the whole preview (since ECM-75; before, each page checked it while rendering).
 
 ## Not proven
 

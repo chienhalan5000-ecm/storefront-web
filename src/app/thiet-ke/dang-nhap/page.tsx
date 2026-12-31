@@ -2,14 +2,12 @@ import type { Metadata } from 'next';
 import { buttonVariants } from '../../../components/ui/button.tsx';
 import { accountTexts as text, authTexts } from '../../../texts.ts';
 import { TitleHeader } from '../title-header.tsx';
-import { previewOnly } from '../preview-only.ts';
 import { LoginForm } from './login-form.tsx';
 import { nextPath, REGISTER_PATH, withNext } from './next-path.ts';
 
 export const metadata: Metadata = { title: authTexts.logIn };
 
 export default async function LoginPage({ searchParams }: PageProps<'/thiet-ke/dang-nhap'>) {
-  previewOnly();
   const next = nextPath((await searchParams)['next']);
   return (
     <>

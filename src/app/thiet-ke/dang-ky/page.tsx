@@ -2,13 +2,11 @@ import type { Metadata } from 'next';
 import { accountTexts as text, authTexts } from '../../../texts.ts';
 import { TitleHeader } from '../title-header.tsx';
 import { LOGIN_PATH, nextPath, withNext } from '../dang-nhap/next-path.ts';
-import { previewOnly } from '../preview-only.ts';
 import { RegisterForm } from './register-form.tsx';
 
 export const metadata: Metadata = { title: authTexts.register };
 
 export default async function RegisterPage({ searchParams }: PageProps<'/thiet-ke/dang-ky'>) {
-  previewOnly();
   const next = nextPath((await searchParams)['next']);
   const login = withNext(LOGIN_PATH, next);
   return (
